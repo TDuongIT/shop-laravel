@@ -1,25 +1,59 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
-    </div>
+@extends('frontend.layouts.master')
 
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('password.email') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+@section('content')
+    <!--============================
+        BREADCRUMB START
+    ==============================-->
+    <section id="wsus__breadcrumb">
+        <div class="wsus_breadcrumb_overlay">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h4>quên mật khẩu</h4>
+                        <ul>
+                            <li><a href="#">đăng nhập</a></li>
+                            <li><a href="#">quên mật khẩu</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
+    <!--============================
+        BREADCRUMB END
+    ==============================-->
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
+
+    <!--============================
+        FORGET PASSWORD START
+    ==============================-->
+    <section id="wsus__login_register">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-5 m-auto">
+                    <div class="wsus__forget_area">
+                        <span class="qiestion_icon"><i class="fal fa-question-circle"></i></span>
+                        <h4>bạn quên mật khẩu ?</h4>
+                        <p>nhập địa chỉ email để đặt lại mật khẩu <span>e-shop</span></p>
+                        <div class="wsus__login">
+                            <form method="POST" action="{{ route('password.email') }}">
+                                @csrf
+                                <div class="wsus__login_input">
+                                    <i class="fal fa-envelope"></i>
+                                    <input id="email" name="email" type="email" value="{{old('email')}}" placeholder="Email">
+                                </div>
+
+                                <button class="common_btn" type="submit">gửi</button>
+                            </form>
+                        </div>
+                        <a class="see_btn mt-4" href="{{route('login')}}">đăng nhập</a>
+                    </div>
+                </div>
+            </div>
         </div>
-    </form>
-</x-guest-layout>
+    </section>
+    <!--============================
+        FORGET PASSWORD END
+    ==============================-->
+
+@endsection
