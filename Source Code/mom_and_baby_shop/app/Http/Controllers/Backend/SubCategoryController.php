@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\SubCategory;
+use App\Models\ChildCategory;
 
 class SubCategoryController extends Controller
 {
@@ -91,6 +92,22 @@ class SubCategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $subCategory = SubCategory::findOrFail($id);
+        $childCategory = ChildCategory::where('sub_category_id', $subCategory->id)->count();
+        if($childCategory > 0){
+            return response(['status' => 'error', 'message' => 'Danh mục phụ chứa các danh mục con, để xóa danh mục phụ này, bạn phải xóa các danh mục con trước!']);
+        }
+        $subCategory->delete();
+        return response(['status' => 'success', 'message' => 'Xóa danh mục thành công!']);
+
+    }
+
+    public function changeStatus(Request $request)
+    {
+        $subcCtegory = SubCategory::findOrFail($request->id);
+        $subcCtegory->status = $request->status == 'true' ? 1 : 0;
+        $subcCtegory->save();
+
+        return response(['message' => 'Trạng thái đã được thay đổi!']);
     }
 }

@@ -5,6 +5,8 @@ use App\Datatables\CategoryDataTable;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Category;
+use App\Models\SubCategory;
+
 
 class CategoryController extends Controller
 {
@@ -86,9 +88,13 @@ class CategoryController extends Controller
     public function destroy(string $id)
     {
         $category = Category::findOrFail($id);
+        $subCategory = SubCategory::where('category_id', $category->id)->count();
+        if($subCategory > 0){
+            return response(['status' => 'error', 'message' => 'Danh mục này chứa các danh mục phụ, để xóa danh mục này, bạn phải xóa các danh mục phụ trước!']);
+        }
         $category->delete();
+        return response(['status' => 'success', 'Xóa danh mục thành công!']);
 
-        return response(['status' => 'success', 'message' => 'Xóa danh mục thành công!']);
     }
 
     public function changeStatus(Request $request)

@@ -28,7 +28,7 @@
                 <ul class="dropdown-menu">
                     <li><a class="nav-link" href="{{route('admin.category.index')}}">Danh mục</a></li>
                     <li><a class="nav-link" href="{{route('admin.sub-category.index')}}">Danh mục phụ</a></li>
-                    <li><a class="nav-link" href="{{route('admin.category.index')}}">Danh mục con</a></li>
+                    <li><a class="nav-link" href="{{route('admin.child-category.index')}}">Danh mục con</a></li>
 
                 </ul>
             </li>
