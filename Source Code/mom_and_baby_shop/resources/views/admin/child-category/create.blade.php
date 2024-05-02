@@ -4,7 +4,7 @@
       <!-- Main Content -->
         <section class="section">
           <div class="section-header">
-            <h1>Danh mục phụ</h1>
+            <h1>Danh mục con</h1>
           </div>
 
           <div class="section-body">
@@ -12,7 +12,7 @@
               <div class="col-12">
                 <div class="card">
                   <div class="card-header">
-                    <h4>Thêm danh mục phụ</h4>
+                    <h4>Thêm danh mục con</h4>
 
                   </div>
                   <div class="card-body">

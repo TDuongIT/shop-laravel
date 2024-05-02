@@ -22,25 +22,42 @@
                     <li><a class="nav-link" href="layout-top-navigation.html">Top Navigation</a></li>
                 </ul>
             </li> --}}
-            <li class="dropdown">
+            <li class="dropdown {{setActive([
+                'admin.category.*',
+                'admin.sub-category.*',
+                'admin.child-category.*'
+            ])}}">
                 <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
                     <span>Quản lý danh mục</span></a>
                 <ul class="dropdown-menu">
-                    <li><a class="nav-link" href="{{route('admin.category.index')}}">Danh mục</a></li>
-                    <li><a class="nav-link" href="{{route('admin.sub-category.index')}}">Danh mục phụ</a></li>
-                    <li><a class="nav-link" href="{{route('admin.child-category.index')}}">Danh mục con</a></li>
+                    <li class="{{setActive(['admin.category.*'])}}"><a class="nav-link" href="{{route('admin.category.index')}}">Danh mục</a></li>
+                    <li class="{{setActive(['admin.sub-category.*'])}}"><a class="nav-link" href="{{route('admin.sub-category.index')}}">Danh mục phụ</a></li>
+                    <li class="{{setActive(['admin.child-category.*'])}}"><a class="nav-link" href="{{route('admin.child-category.index')}}">Danh mục con</a></li>
 
                 </ul>
             </li>
 
-            <li class="dropdown">
+            <li class="dropdown {{setActive([
+                'admin.brand.*',
+            ])}}">
+                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
+                    <span>Quản lý sản phẩm</span></a>
+                <ul class="dropdown-menu">
+                    <li class="{{setActive(['admin.brand.*'])}}"><a class="nav-link" href="{{route('admin.brand.index')}}">Thương hiệu</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown {{setActive([
+                'admin.slider.*',
+            ])}}">
                 <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
                     <span>Quản lý trang web</span></a>
                 <ul class="dropdown-menu">
-                    <li><a class="nav-link" href="{{route('admin.slider.index')}}">Slider</a></li>
+                    <li class="{{setActive(['admin.slider.*'])}}"><a class="nav-link" href="{{route('admin.slider.index')}}">Slider</a></li>
                 </ul>
             </li>
 
+            
             {{-- <li><a class="nav-link" href="blank.html"><i class="far fa-square"></i> <span>Blank Page</span></a></li> --}}
 
         </ul>
