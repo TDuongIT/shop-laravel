@@ -39,11 +39,13 @@
 
             <li class="dropdown {{setActive([
                 'admin.brand.*',
+                'admin.products.*',
             ])}}">
                 <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
                     <span>Quản lý sản phẩm</span></a>
                 <ul class="dropdown-menu">
                     <li class="{{setActive(['admin.brand.*'])}}"><a class="nav-link" href="{{route('admin.brand.index')}}">Thương hiệu</a></li>
+                    <li class="{{setActive(['admin.products.*'])}}"><a class="nav-link" href="{{route('admin.products.index')}}">Sản phẩm</a></li>
                 </ul>
             </li>
 

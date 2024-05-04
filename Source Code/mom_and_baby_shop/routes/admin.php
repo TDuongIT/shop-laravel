@@ -7,9 +7,8 @@ use App\Http\Controllers\Backend\CategoryController;
 use App\Http\Controllers\Backend\SubCategoryController;
 use App\Http\Controllers\Backend\ChildCategoryController;
 use App\Http\Controllers\Backend\BrandController;
-
-
-
+use App\Http\Controllers\Backend\ProductController;
+use App\Http\Controllers\Backend\ProductImageGalleryController;
 
 // Admin Route
 Route::get('dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
@@ -35,3 +34,12 @@ Route::resource('child-category', ChildCategoryController::class);
 // Brand Route
 Route::put('brand/change-status', [BrandController::class, 'changeStatus'])->name('brand.change-status');
 Route::resource('brand', BrandController::class);
+// Products Route
+Route::get('product/get-subcategories', [ProductController::class, 'getSubCategories'])->name('product.get-subcategories');
+Route::get('product/get-child-categories', [ProductController::class, 'getChildCategories'])->name('product.get-child-categories');
+Route::put('product/change-status', [ProductController::class, 'changeStatus'])->name('product.change-status');
+Route::resource('products', ProductController::class);
+
+// Product Image Gallery
+Route::resource('products-image-gallery', ProductImageGalleryController::class);
+
