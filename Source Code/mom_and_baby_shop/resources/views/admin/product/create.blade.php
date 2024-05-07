@@ -73,7 +73,7 @@
 
                         <div class="form-group">
                             <label>Giá</label>
-                            <input type="text" class="form-control" name="price" value="{{old('price')}}">
+                            <input type="text" class="form-control" name="price" value="{{old('price')}}" >
                         </div>
 
                         <div class="form-group">
@@ -191,6 +191,8 @@
                     }
                 })
             })
+
+
         })
     </script>
 @endpush

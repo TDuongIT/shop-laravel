@@ -11,6 +11,7 @@ use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Html\Editor\Editor;
 use Yajra\DataTables\Html\Editor\Fields;
 use Yajra\DataTables\Services\DataTable;
+use Illuminate\Support\HtmlString;
 
 class ProductDataTable extends DataTable
 {
@@ -22,6 +23,9 @@ class ProductDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
+        ->editColumn('price', function ($product) {
+            return new HtmlString(number_format($product->price, 0, ',', '.') . ' VNĐ');
+        })
         ->addColumn('action', function($query){
             $editBtn = "<a href='".route('admin.products.edit', $query->id)."' class='btn btn-primary'><i class='far fa-edit'></i></a>";
             $deleteBtn = "<a href='".route('admin.products.destroy', $query->id)."' class='btn btn-danger ml-2 delete-item'><i class='far fa-trash-alt'></i></a>";
@@ -119,7 +123,7 @@ class ProductDataTable extends DataTable
             Column::make('id'),
             Column::make('main_image')->title('Ảnh'),
             Column::make('name')->title('Tên'),
-            Column::make('price')->title('Giá'),
+            Column::make('price')->title('Giá')->width(100),
             Column::make('quantity')->title('Số lượng'),
             Column::make('product_type')->title('Loại sản phẩm'),
             Column::make('status')->title('Trạng thái'),

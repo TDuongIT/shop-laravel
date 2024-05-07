@@ -49,6 +49,16 @@
                 </ul>
             </li>
 
+
+            <li class="dropdown {{setActive([
+            ])}}">
+                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
+                    <span>Quản lý ưu đãi</span></a>
+                <ul class="dropdown-menu">
+                    <li class="{{setActive(['admin.brand.*'])}}"><a class="nav-link" href="{{route('admin.flash-sale.index')}}">Giảm giá</a></li>
+                </ul>
+            </li>
+
             <li class="dropdown {{setActive([
                 'admin.slider.*',
             ])}}">

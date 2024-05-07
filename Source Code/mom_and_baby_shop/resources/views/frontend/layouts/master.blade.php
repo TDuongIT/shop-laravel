@@ -146,7 +146,8 @@
                 toastr.error("{{$error}}")
             @endforeach
         @endif
-      </script>
+    </script>
+    @stack('scripts')
 </body>
 
 </html>
