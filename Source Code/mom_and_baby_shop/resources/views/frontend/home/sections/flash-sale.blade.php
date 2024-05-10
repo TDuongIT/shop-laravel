@@ -24,7 +24,7 @@
                         @if (checkDiscount($product))
                             <span class="wsus__minus">-{{calculateDiscountPercent($product->offer_price, $product->price)}}%</span>
                         @endif
-                        <a class="wsus__pro_link" href="product_details.html">
+                        <a class="wsus__pro_link" href="{{route('product-detail', $product->id)}}">
                             <img src="{{asset($product->main_image)}}" alt="product" class="img-fluid w-100 img_1" />
                             <img src="
                             @if(isset($product->productImageGalleries[0]->image))
@@ -50,7 +50,7 @@
                                 <i class="fas fa-star-half-alt"></i>
                                 <span>(133 review)</span>
                             </p>
-                            <a class="wsus__pro_name text-truncate" href="#">{{$product->name}}</a>
+                            <a class="wsus__pro_name text-truncate" href="{{route('product-detail', $product->id)}}">{{$product->name}}</a>
                             @if (checkDiscount($product))
                                 <p class="wsus__price">{{ number_format($product->price, 0, ',', '.') }}VNĐ <del>{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ</del></p>
                             @else
