@@ -46,16 +46,21 @@
                 <ul class="dropdown-menu">
                     <li class="{{setActive(['admin.brand.*'])}}"><a class="nav-link" href="{{route('admin.brand.index')}}">Thương hiệu</a></li>
                     <li class="{{setActive(['admin.products.*'])}}"><a class="nav-link" href="{{route('admin.products.index')}}">Sản phẩm</a></li>
+                    
                 </ul>
             </li>
 
 
             <li class="dropdown {{setActive([
+                'admin.coupons.*',
+                'admin.flash-sale.index',
             ])}}">
                 <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
                     <span>Quản lý ưu đãi</span></a>
                 <ul class="dropdown-menu">
-                    <li class="{{setActive(['admin.brand.*'])}}"><a class="nav-link" href="{{route('admin.flash-sale.index')}}">Giảm giá</a></li>
+                    <li class="{{setActive(['admin.flash-sale.index'])}}"><a class="nav-link" href="{{route('admin.flash-sale.index')}}">Sản phẩm giảm giá</a></li>
+                    <li class="{{setActive(['admin.coupons.*'])}}"><a class="nav-link" href="{{route('admin.coupons.index')}}">Mã giảm giá</a></li>
+                    <li class="{{setActive(['admin.coupons.*'])}}"><a class="nav-link" href="{{route('admin.shipping-rule.index')}}">Phí vận chuyển</a></li>
                 </ul>
             </li>
 
