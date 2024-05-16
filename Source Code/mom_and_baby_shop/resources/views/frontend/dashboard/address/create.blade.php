@@ -1,0 +1,151 @@
+@extends('frontend.dashboard.layouts.master')
+
+@section('content')
+    <section id="wsus__dashboard">
+        <div class="container-fluid">
+            @include('frontend.dashboard.layouts.sidebar')
+            <div class="row">
+                <div class="col-xl-9 col-xxl-10 col-lg-9 ms-auto">
+                    <div class="dashboard_content mt-2 mt-md-0">
+                        <h3><i class="fal fa-gift-card"></i>Thêm địa chỉ</h3>
+                        <div class="wsus__dashboard_add wsus__add_address">
+                            <form>
+                                <div class="row">
+                                    <div class="col-xl-6 col-md-6">
+                                        <div class="wsus__add_address_single">
+                                            <label>Tên <b>*</b></label>
+                                            <input type="text" placeholder="Tên">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6 col-md-6">
+                                        <div class="wsus__add_address_single">
+                                            <label>Email</label>
+                                            <input type="email" placeholder="Email">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6 col-md-6">
+                                        <div class="wsus__add_address_single">
+                                            <label>Số điện thoại <b>*</b></label>
+                                            <input type="text" placeholder="Số điện thoại">
+                                        </div>
+                                    </div>
+                                    {{-- @php
+                                        dump($addresses);
+                                    @endphp --}}
+                                    <div class="col-xl-6 col-md-6">
+                                        <div class="wsus__add_address_single">
+                                            <label for="province">Tỉnh <b>*</b></label>
+                                            <div class="wsus__topbar_select">
+                                                <select class="select_2 province" id="province" name="province">
+                                                    <option>Chọn Tỉnh</option>
+                                                    @foreach ($addresses as $index => $province)
+                                                        <option value="{{ $province['name']}}">{{ $province['name'] }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6 col-md-6">
+                                        <div class="wsus__add_address_single">
+                                            <label for="district">Quận/Huyện <b>*</b></label>
+                                            <div class="wsus__topbar_select">
+                                                <select class="select_2 district" id="district" name="district">
+                                                    <option value="">Chọn Quận/Huyện</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6 col-md-6">
+                                        <div class="wsus__add_address_single">
+                                            <label for="ward">Phường/Xã <b>*</b></label>
+                                            <div class="wsus__topbar_select">
+                                                <select class="select_2 ward" id="ward" name="ward">
+                                                    <option>Chọn Phường/Xã</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-6 col-md-6">
+                                        <div class="wsus__add_address_single">
+                                            <label>Số nhà, đường <b>*</b></label>
+                                            <input type="text" placeholder="Số nhà, đường">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12">
+                                        <button type="submit" class="common_btn">Thêm</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection
+
+
+@push('scripts')
+<script>
+$(document).ready(function(){
+    $('.province').on('change', function(){
+        var provinceName = $(this).val();
+
+        $('#district').empty().append('<option value="">Chọn Quận/Huyện</option>');
+        $('#ward').empty().append('<option value="">Chọn Phường/Xã</option>');
+
+        $.ajax({
+            url: '{{ route("user.get-districts") }}',
+            method: 'GET',
+            data: {
+                province: provinceName
+            },
+            success: function(response){
+                var districtsDropdown = $('#district');
+                
+                districtsDropdown.empty();
+                districtsDropdown.append('<option value="">Chọn Quận/Huyện</option>');
+
+                $.each(response, function(index, district){
+                    districtsDropdown.append('<option value="' + district + '">' + district + '</option>');
+                });
+            },
+            error: function(xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        });
+    });
+
+    $('.district').on('change', function(){
+    var districtName = $(this).val();
+    var provinceName = $('#province').val();
+
+    $('#ward').empty().append('<option value="">Chọn Phường/Xã</option>');
+
+    $.ajax({
+        url: '{{ route("user.get-wards") }}',
+        method: 'GET',
+        data: {
+            province: provinceName,
+            district: districtName
+        },
+        success: function(response){
+            var wardsDropdown = $('#ward');
+
+            wardsDropdown.empty();
+            wardsDropdown.empty().append('<option value="">Chọn Phường/Xã</option>');
+
+            $.each(response, function(index, ward){
+                wardsDropdown.append('<option value="' + ward + '">' + ward + '</option>');
+            });
+        },
+        error: function(xhr, status, error) {
+            console.error(xhr.responseText);
+        }
+    });
+});
+});
+</script>
+@endpush

@@ -21,6 +21,8 @@
   <link rel="stylesheet" href="{{asset('frontend/css/ranger_style.css')}}">
   <link rel="stylesheet" href="{{asset('frontend/css/jquery.classycountdown.css')}}">
   <link rel="stylesheet" href="{{asset('frontend/css/venobox.min.css')}}">
+  <link rel="stylesheet" href="{{asset('frontend/assets/modules/select2/dist/css/select2.min.css')}}">
+
   <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 
 
@@ -100,6 +102,8 @@
   <script src="{{asset('frontend/js/venobox.min.js')}}"></script>
   <!--classycountdown js-->
   <script src="{{asset('frontend/js/jquery.classycountdown.js')}}"></script>
+  <script src="{{asset('frontend/assets/modules/select2/dist/js/select2.full.min.js')}}"></script>
+
   <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
 
@@ -113,6 +117,6 @@
         @endforeach
     @endif
   </script>
+  @stack('scripts')
 </body>
-
 </html>
