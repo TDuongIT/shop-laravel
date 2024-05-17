@@ -109,7 +109,6 @@
 
             Swal.fire({
                 title: 'Bạn có chắc chắn muốn xóa?',
-                text: "",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',

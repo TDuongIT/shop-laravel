@@ -9,24 +9,25 @@
                     <div class="dashboard_content mt-2 mt-md-0">
                         <h3><i class="fal fa-gift-card"></i>Thêm địa chỉ</h3>
                         <div class="wsus__dashboard_add wsus__add_address">
-                            <form>
+                            <form action="{{route('user.address.store')}}" method="POST">
+                                @csrf
                                 <div class="row">
                                     <div class="col-xl-6 col-md-6">
                                         <div class="wsus__add_address_single">
                                             <label>Tên <b>*</b></label>
-                                            <input type="text" placeholder="Tên">
+                                            <input type="text" placeholder="Tên" name="name">
                                         </div>
                                     </div>
                                     <div class="col-xl-6 col-md-6">
                                         <div class="wsus__add_address_single">
                                             <label>Email</label>
-                                            <input type="email" placeholder="Email">
+                                            <input type="email" placeholder="Email" name="email">
                                         </div>
                                     </div>
                                     <div class="col-xl-6 col-md-6">
                                         <div class="wsus__add_address_single">
                                             <label>Số điện thoại <b>*</b></label>
-                                            <input type="text" placeholder="Số điện thoại">
+                                            <input type="text" placeholder="Số điện thoại" name="phone">
                                         </div>
                                     </div>
                                     {{-- @php
@@ -68,8 +69,8 @@
 
                                     <div class="col-xl-6 col-md-6">
                                         <div class="wsus__add_address_single">
-                                            <label>Số nhà, đường <b>*</b></label>
-                                            <input type="text" placeholder="Số nhà, đường">
+                                            <label>Ghi chú <b>*</b></label>
+                                            <input type="text" placeholder="Số nhà, đường" name="note">
                                         </div>
                                     </div>
 

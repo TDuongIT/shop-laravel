@@ -10,45 +10,26 @@
                         <h3><i class="fal fa-gift-card"></i> Địa chỉ</h3>
                         <div class="wsus__dashboard_add">
                             <div class="row">
+                                @foreach ($addresses as $address)
                                 <div class="col-xl-6">
-                                    <div class="wsus__dash_add_single">
-                                        <h4>Địa chỉ nhận hàng <span>Công ty</span></h4>
-                                        <ul>
-                                            <li><span>name :</span> anik roy</li>
-                                            <li><span>Phone :</span> +66954581322222</li>
-                                            <li><span>email :</span> example@gmail.com</li>
-                                            <li><span>country :</span> bangladesh</li>
-                                            <li><span>city :</span> dhaka</li>
-                                            <li><span>company :</span> N/A</li>
-                                            <li><span>address :</span> bashindhara P/A, dhaka</li>
-                                        </ul>
-                                        <div class="wsus__address_btn">
-                                            <a href="dsahboard_address_add.html" class="edit"><i class="fal fa-edit"></i>
-                                                Sửa</a>
-                                            <a href="#" class="del"><i class="fal fa-trash-alt"></i> Xóa</a>
-                                        </div>
+                                  <div class="wsus__dash_add_single">
+                                    <h4>Địa chỉ nhận hàng</h4>
+                                    <ul>
+                                      <li><span>Tên:</span> {{$address->name}}</li>
+                                      <li><span>Số điện thoại:</span> {{$address->phone}}</li>
+                                      <li><span>Email:</span> {{$address->email}}</li>
+                                      <li><span>Tỉnh:</span> {{$address->province}}</li>
+                                      <li><span>Quận/Huyện/T.Phố:</span> {{$address->district}}</li>
+                                      <li><span>Phường/Xã:</span> {{$address->ward}}</li>
+                                      <li><span>Ghi Chú:</span> {{$address->note}}</li>
+                                    </ul>
+                                    <div class="wsus__address_btn">
+                                      <a href="{{route('user.address.edit', $address->id)}}" class="edit"><i class="fal fa-edit"></i> Sửa</a>
+                                      <a href="{{route('user.address.destroy', $address->id)}}" class="del delete-item"><i class="fal fa-trash-alt"></i> Xôa</a>
                                     </div>
+                                  </div>
                                 </div>
-                                <div class="col-xl-6">
-                                    <div class="wsus__dash_add_single">
-                                        <h4>Địa chỉ nhận hàng <span>Nhà</span></h4>
-                                        <ul>
-                                            <li><span>name :</span> anik roy</li>
-                                            <li><span>Phone :</span> +66954581322222</li>
-                                            <li><span>email :</span> example@gmail.com</li>
-                                            <li><span>country :</span> bangladesh</li>
-                                            <li><span>city :</span> dhaka</li>
-                                            <li><span>company :</span> N/A</li>
-                                            <li><span>address :</span> bashindhara P/A, dhaka</li>
-                                        </ul>
-                                        <div class="wsus__address_btn">
-                                            <a href="dsahboard_address_add.html" class="edit"><i class="fal fa-edit"></i>
-                                                Sửa</a>
-                                            <a href="dsahboard_address_add.html" class="del"><i
-                                                    class="fal fa-trash-alt"></i> Xóa</a>
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforeach
                                 <div class="col-12">
                                     <a href="{{route('user.address.create')}}" class="add_address_btn common_btn"><i
                                             class="far fa-plus"></i>
