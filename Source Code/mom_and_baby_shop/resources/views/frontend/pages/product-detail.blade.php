@@ -205,11 +205,15 @@
                     <div class="col-xl-5 col-md-7 col-lg-7">
                         <div class="wsus__pro_details_text">
                             <a class="title" href="javascript:;">{{$product->name}}</a>
-                            <p class="wsus__stock_area"><span class="in_stock">in stock</span> (167 item)</p>
+                            @if ($product->quantity > 0)
+                                <p class="wsus__stock_area"><span class="in_stock">Còn Hàng</span> ({{$product->quantity}} sản phẩm)</p>
+                            @elseif ($product->quantity === 0)
+                                <p class="wsus__stock_area"><span class="in_stock">Hết Hàng</span> ({{$product->quantity}} sản phẩm)</p>
+                            @endif
                             @if (checkDiscount($product))
                                 <h4>{{ number_format($product->price, 0, ',', '.') }}VNĐ <del>{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ</del></h4>
                             @else
-                                <h4>{{ number_format($product->price, 0, ',', '.') }}VNĐ</h4>   
+                                <h4>{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ</h4>   
                             @endif
                             <p class="review">
                                 <i class="fas fa-star"></i>
@@ -220,22 +224,24 @@
                                 <span>20 review</span>
                             </p>
                             <p class="description">{!! $product->short_desc !!}</p> 
+                            <form class="shopping-cart-form" action="">
 
-                            <div class="wsus__quentity">
-                                <h5>số lượng :</h5>
-                                <form class="select_number">
-                                    <input class="number_area" type="text" min="1" max="100" value="1" />
-                                </form>
-                                <h3>$50.00</h3>
-                            </div>
-
-                            <ul class="wsus__button_area">
-                                <li><a class="add_cart" href="#">Thêm vào giỏ hàng</a></li>
-                                <li><a class="buy_now" href="#">Mua ngay</a></li>
-                                <li><a href="#"><i class="fal fa-heart"></i></a></li>
-                                <li><a href="#"><i class="far fa-random"></i></a></li>
-                            </ul>
-                            <p class="brand_model"><span>Thương hiệu :</span> {{$product->brand->name}}</p>
+                                <div class="wsus__quentity">
+                                    <input type="hidden" name="product_id" value="{{$product->id}}">
+                                    <h5>số lượng :</h5>
+                                    <div class="select_number">
+                                        <input class="number_area" name="quantity" type="text" min="1" max="100" value="1" />
+                                    </div>
+                                </div>
+                                
+                                <ul class="wsus__button_area">
+                                    <li><button type="submit" class="add_cart" href="#">Thêm vào giỏ hàng</button></li>
+                                    <li><a class="buy_now" href="#">Mua ngay</a></li>
+                                    <li><a href="#"><i class="fal fa-heart"></i></a></li>
+                                    <li><a href="#"><i class="far fa-random"></i></a></li>
+                                </ul>
+                            </form>
+                                <p class="brand_model"><span>Thương hiệu :</span> {{$product->brand->name}}</p>
 
                         </div>
                     </div>
@@ -520,7 +526,7 @@
     <!--============================
         RELATED PRODUCT START
     ==============================-->
-    <section id="wsus__flash_sell">
+    {{-- <section id="wsus__flash_sell">
         <div class="container">
             <div class="row">
                 <div class="col-xl-12">
@@ -681,7 +687,7 @@
 
             </div>
         </div>
-    </section>
+    </section> --}}
     <!--============================
         RELATED PRODUCT END
     ==============================-->

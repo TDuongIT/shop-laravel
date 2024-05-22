@@ -90,7 +90,7 @@
                                     " alt="product" class="img-fluid w-100 img_2" />
                                 </a>
                                 <ul class="wsus__single_pro_icon">
-                                    <li><a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"><i
+                                    <li><a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal-{{$product->id}}"><i
                                                 class="far fa-eye"></i></a></li>
                                     <li><a href="#"><i class="far fa-heart"></i></a></li>
                                     <li><a href="#"><i class="far fa-random"></i></a>
@@ -111,7 +111,12 @@
                                     @else
                                         <p class="wsus__price">{{ number_format($product->price, 0, ',', '.') }}VNĐ</p>
                                     @endif
-                                    <a class="add_cart" href="#">Thêm vào giỏ</a>
+                                    <form class="shopping-cart-form">
+                                        <input type="hidden" name="product_id" value="{{$product->id}}">
+                                        <input name="quantity" type="hidden" min="1" max="100" value="1" />
+        
+                                        <button class="add_cart btn" href="#" type="submit">Thêm vào giỏ</button>
+                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -129,7 +134,96 @@
     <!--============================
         DAILY DEALS DETAILS END
     ==============================-->
-
+<!--==========================
+          PRODUCT MODAL VIEW START
+        ===========================-->
+        @foreach ($flashSaleItems as $item)
+        @php
+            $product = \App\Models\Product::find($item->product_id);
+        @endphp
+    <section class="product_popup_modal">
+        <div class="modal fade" id="exampleModal-{{$product->id}}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                                class="far fa-times"></i></button>
+                        <div class="row">
+                            <div class="col-xl-6 col-12 col-sm-10 col-md-8 col-lg-6 m-auto display">
+                                <div class="wsus__quick_view_img">
+    
+                                    <div class="row modal_slider">
+                                        <div class="col-xl-12">
+                                            <div class="modal_slider_img">
+                                                <img src="{{asset($product->main_image)}}" alt="product" class="img-fluid w-100">
+                                            </div>
+                                        </div>
+                                        @if (count($product->productImageGalleries) === 0)
+                                            <div class="col-xl-12">
+                                                <div class="modal_slider_img">
+                                                    <img src="{{asset($product->main_image)}}" alt="product" class="img-fluid w-100">
+                                                </div>
+                                            </div>
+                                        @endif
+                                        @foreach ($product->productImageGalleries as $productImage)
+                                            <div class="col-xl-12">
+                                                <div class="modal_slider_img">
+                                                    <img src="{{asset($productImage->image)}}" alt="{{$product->name}}" class="img-fluid w-100">
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-12 col-sm-12 col-md-12 col-lg-6">
+                                <div class="wsus__pro_details_text">
+                                    <a class="title" href="#">{{$product->name}}</a>
+                                    <p class="wsus__stock_area"><span class="in_stock">in stock</span> (167 item)</p>
+                                    @if (checkDiscount($product))
+                                        <h4>{{ number_format($product->price, 0, ',', '.') }}VNĐ <del>{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ</del></h4>
+                                    @else
+                                        <h4>{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ</h4>   
+                                    @endif
+                                    <p class="review">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>20 review</span>
+                                    </p>
+                                    <p class="description">{{$product->short_desc}}</p>
+    
+                                    <form class="shopping-cart-form" action="">
+    
+                                        <div class="wsus__quentity">
+                                            <input type="hidden" name="product_id" value="{{$product->id}}">
+                                            <h5>số lượng :</h5>
+                                            <div class="select_number">
+                                                <input class="number_area" name="quantity" type="text" min="1" max="100" value="1" />
+                                            </div>
+                                        </div>
+                                        
+                                        <ul class="wsus__button_area">
+                                            <li><button type="submit" class="add_cart" href="#">Thêm vào giỏ hàng</button></li>
+                                            <li><a class="buy_now" href="#">Mua ngay</a></li>
+                                            <li><a href="#"><i class="fal fa-heart"></i></a></li>
+                                            <li><a href="#"><i class="far fa-random"></i></a></li>
+                                        </ul>
+                                    </form>
+                                    <p class="brand_model"><span>Thương hiệu :</span>{{$product->brand->name}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    @endforeach
+    <!--==========================
+                  PRODUCT MODAL VIEW END
+                ===========================-->
 @endsection
 
 @push('scripts')

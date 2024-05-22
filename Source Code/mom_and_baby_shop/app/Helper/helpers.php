@@ -47,25 +47,12 @@ function productType($type) {
     }
 }
 
-// function productType($type)
-// {
-//     switch ($type) {
-//         case 'new_arrival':
-//             return 'New';
-//             break;
-//         case 'featured_product':
-//             return 'Featured';
-//             break;
-//         case 'top_product':
-//             return 'Top';
-//             break;
-
-//         case 'best_product':
-//             return 'Best';
-//             break;
-
-//         default:
-//             return '';
-//             break;
-//     }
-// }
+function getCartTotal(){
+    $total = 0;
+    foreach(\Cart::content() as $product){
+        $total += $product->price * $product->qty;
+    }
+    // Format the total amount in VND
+    $formattedTotal = number_format($total, 0, ',', '.') . ' VND';
+    return $formattedTotal;
+}
