@@ -105,13 +105,12 @@
                 <div class="col-xl-3">
                     <div class="wsus__cart_list_footer_button" id="sticky_sidebar">
                         <h6>Đơn hàng</h6>
-                        <p>Tổng tiền sản phẩm: <span id="sub_total">{{getCartTotal()}}</span></p>
-                        <p>Phí vận chuyển: <span>$00.00</span></p>
-                        <p>Giản giá: <span>$10.00</span></p>
-                        <p class="total"><span>Tổng tiền:</span> <span>$134.00</span></p>
+                        <p>Tổng tiền sản phẩm: <span id="sub_total">{{number_format(getCartTotal(), 0, ',', '.')}} VNĐ</span></p>
+                        <p>Giảm giá: <span id="discount">{{number_format(getCartDiscount(), 0, ',', '.')}} VNĐ</span></p>
+                        <p class="total"><span>Tổng tiền:</span> <span id="cart_total">{{number_format(getMainCartTotal(), 0, ',', '.')}} VNĐ</span></p>
 
-                        <form>
-                            <input type="text" placeholder="Coupon Code">
+                        <form id="coupon_form">
+                            <input type="text" placeholder="Mã giảm giá" name="coupon_code" value="{{session()->has('coupon') ? session()->get('coupon')['coupon_code'] : ''}}">
                             <button type="submit" class="common_btn btn">Apply</button>
                         </form>
                         <a class="common_btn mt-4 w-100 text-center" href="check_out.html">Thanh toán</a>
@@ -167,7 +166,6 @@ $(document).ready(function(){
         }
     });
 
-    // Function to format number to Vietnamese currency format
     function formatCurrency(amount) {
         return amount.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }).replace('₫', 'VNĐ');
     }
@@ -192,6 +190,7 @@ $(document).ready(function(){
                     let totalAmount = data.product_total;
                     $(productId).text(formatCurrency(totalAmount));
                     renderCartSubTotal();
+                    calculateCouponDiscount();
                     toastr.success(data.message);
                 } else if (data.status === 'error'){
                     toastr.error(data.message);
@@ -204,7 +203,6 @@ $(document).ready(function(){
     });
 
 
-    // Decrement product quantity
     $('.product-decrement').on('click', function(){
         let input = $(this).siblings('.product-qty');
         let quantity = parseInt(input.val()) - 1;
@@ -229,6 +227,7 @@ $(document).ready(function(){
                     let totalAmount = data.product_total;
                     $(productId).text(formatCurrency(totalAmount));
                     renderCartSubTotal();
+                    calculateCouponDiscount();
                     toastr.success(data.message);
                 } else if (data.status === 'error'){
                     toastr.error(data.message);
@@ -283,6 +282,45 @@ $(document).ready(function(){
             }
         })
     }
+
+    $('#coupon_form').on('submit', function(e){
+        e.preventDefault();
+        let formData = $(this).serialize();
+
+        $.ajax({
+            method: 'GET',
+            url: "{{ route('apply-coupon') }}",
+            data: formData,
+            success: function(data) {
+                if(data.status === 'error'){
+                    toastr.error(data.message);
+                }else if (data.status === 'success'){
+                    calculateCouponDiscount();
+                    toastr.success(data.message);
+                }
+            },
+            error: function(data) {
+                console.log(data);
+            }
+        })
+    })
+
+
+    function calculateCouponDiscount(){
+            $.ajax({
+                method: 'GET',
+                url: "{{ route('coupon-calculation') }}",
+                success: function(data) {
+                    if(data.status === 'success'){
+                        $('#discount').text(formatCurrency(data.discount));
+                        $('#cart_total').text(formatCurrency(data.cart_total));
+                    }
+                },
+                error: function(data) {
+                    console.log(data);
+                }
+            })
+        }
 
 
 });

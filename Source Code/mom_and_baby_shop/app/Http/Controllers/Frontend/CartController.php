@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Coupon;
 use Cart;
+use Illuminate\Support\Facades\Session;
+
 class CartController extends Controller
 {
     public function addToCart(Request $request)
@@ -36,7 +39,11 @@ class CartController extends Controller
     }
 
     public function cartDetails()
-    {
+    {   
+        if(Cart::count() === 0){
+            Session::forget('coupon');
+        }
+
         $cartItems = Cart::content();
         return view('frontend.pages.cart-detail', compact('cartItems'));
     }
@@ -81,7 +88,6 @@ class CartController extends Controller
     public function clearCart()
     {
         Cart::destroy();
-
         return response(['status' => 'success', 'message' => 'Giỏ hàng đã được xóa!']);
     }
 
@@ -108,5 +114,62 @@ class CartController extends Controller
 
         return response(['status' => 'success', 'message' => 'Sản phẩm đã được xóa khỏi giỏ hàng!']);
     }
+
+    public function applyCoupon(Request $request)
+    {
+        if($request->coupon_code === null){
+            return response(['status' => 'error', 'message' => 'Yêu cầu nhập mã giảm giá!']);
+        }
+
+        $coupon = Coupon::where(['code' => $request->coupon_code, 'status' => 1])->first();
+        if($coupon === null){
+            return response(['status' => 'error', 'message' => 'Mã giảm giá không tồn tại!']);
+        }elseif($coupon->start_date > date('Y-m-d')){
+            return response(['status' => 'error', 'message' => 'Mã giảm giá không tồn tại!']);
+        }elseif($coupon->end_date < date('Y-m-d')){
+            return response(['status' => 'error', 'message' => 'Mã giảm giá đã hết hạn sử dụng!']);
+        }elseif($coupon->total_used >= $coupon->quantity){
+            return response(['status' => 'error', 'message' => 'Mã giảm giá đã hết!']);
+        }
+
+        if($coupon->discount_type === 'Giá tiền'){
+            Session::put('coupon', [
+                'coupon_name' => $coupon->name,
+                'coupon_code' => $coupon->code,
+                'discount_type' => 'Giá tiền',
+                'discount' => $coupon->discount,
+            ]);
+        }elseif ($coupon->discount_type === 'Tỷ lệ phần trăm') {
+            Session::put('coupon', [
+                'coupon_name' => $coupon->name,
+                'coupon_code' => $coupon->code,
+                'discount_type' => 'Tỷ lệ phần trăm',
+                'discount' => $coupon->discount,
+            ]);
+        }
+
+        return response(['status' => 'success', 'message' => 'Mã giảm giá được áp dụng!']);
+    }
+
+    public function couponCalculation()
+    {
+        if(Session::has('coupon')){
+            $coupon = Session::get('coupon');
+            $subTotal = getCartTotal();
+            if($coupon['discount_type'] === 'Giá tiền'){
+                $total = $subTotal - $coupon['discount'];
+                return response(['status' => 'success', 'cart_total' => $total, 'discount' => $coupon['discount']]);
+            }else if($coupon['discount_type'] === 'Tỷ lệ phần trăm'){
+                $discount = $subTotal - ($subTotal * $coupon['discount'] / 100);
+                $total = $subTotal - $discount;
+                return response(['status' => 'success', 'cart_total' => $total, 'discount' => $discount]);
+            }
+        }else {
+            $total = getCartTotal();
+            return response(['status' => 'success', 'cart_total' => $total, 'discount' => 0]);
+        }
+        
+    }
+
 
 }

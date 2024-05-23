@@ -45,13 +45,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Ngày bắt đầu</label>
-                                        <input type="text" class="form-control datepicker" name="start_date" value="{{$coupon->start_date}}">
+                                        <input type="date" class="form-control datepicker" name="start_date" value="{{$coupon->start_date}}">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Ngày kết thúc</label>
-                                    <input type="text" class="form-control datepicker" name="end_date" value="{{$coupon->end_date}}">
+                                    <input type="date" class="form-control datepicker" name="end_date" value="{{$coupon->end_date}}">
                                 </div>
                             </div>
 
