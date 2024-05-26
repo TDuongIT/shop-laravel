@@ -60,7 +60,8 @@
                 <ul class="dropdown-menu">
                     <li class="{{setActive(['admin.flash-sale.index'])}}"><a class="nav-link" href="{{route('admin.flash-sale.index')}}">Sản phẩm giảm giá</a></li>
                     <li class="{{setActive(['admin.coupons.*'])}}"><a class="nav-link" href="{{route('admin.coupons.index')}}">Mã giảm giá</a></li>
-                    <li class="{{setActive(['admin.coupons.*'])}}"><a class="nav-link" href="{{route('admin.shipping-rule.index')}}">Phí vận chuyển</a></li>
+                    <li class="{{setActive(['admin.shipping-rule.*'])}}"><a class="nav-link" href="{{route('admin.shipping-rule.index')}}">Phí vận chuyển</a></li>
+                    <li class="{{setActive(['admin.payment-settings.*']) }}"><a class="nav-link" href="{{ route('admin.payment-settings.index') }}">Phương thức thanh toán</a></li>
                 </ul>
             </li>
 

@@ -111,9 +111,9 @@
 
                         <form id="coupon_form">
                             <input type="text" placeholder="Mã giảm giá" name="coupon_code" value="{{session()->has('coupon') ? session()->get('coupon')['coupon_code'] : ''}}">
-                            <button type="submit" class="common_btn btn">Apply</button>
+                            <button type="submit" class="common_btn btn">Dùng</button>
                         </form>
-                        <a class="common_btn mt-4 w-100 text-center" href="check_out.html">Thanh toán</a>
+                        <a class="common_btn mt-4 w-100 text-center" href="{{route('user.checkout')}}">Thanh toán</a>
                         <a class="common_btn mt-1 w-100 text-center" href="product_grid_view.html"><i
                                 class="fab fa-shopify"></i> go shop</a>
                     </div>

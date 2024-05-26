@@ -12,6 +12,9 @@ use App\Http\Controllers\Backend\ProductImageGalleryController;
 use App\Http\Controllers\Backend\FlashSaleController;
 use App\Http\Controllers\Backend\CouponController;
 use App\Http\Controllers\Backend\ShippingRuleController;
+use App\Http\Controllers\Backend\PaymentSettingController;
+use App\Http\Controllers\Backend\CodSettingController;
+
 
 // Admin Route
 Route::get('dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
@@ -60,3 +63,7 @@ Route::put('coupons/change-status', [CouponController::class, 'changeStatus'])->
 Route::resource('coupons', CouponController::class);
 Route::put('shipping-rule/change-status', [ShippingRuleController::class, 'changeStatus'])->name('shipping-rule.change-status');
 Route::resource('shipping-rule', ShippingRuleController::class);
+
+//Payment
+Route::get('payment-settings', [PaymentSettingController::class, 'index'])->name('payment-settings.index');
+Route::put('cod-setting/{id}', [CodSettingController::class, 'update'])->name('cod-setting.update');

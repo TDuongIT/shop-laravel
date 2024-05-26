@@ -4730,17 +4730,16 @@ CHECKOUT PAGE START
 }
 
 .wsus__checkout_single_address ul li {
-    display: flex;
     align-items: center;
     margin-top: 5px;
     font-size: 15px;
     text-transform: capitalize;
-    flex-wrap: wrap;
     width: 100%;
     color: #686868;
 }
 
 .wsus__checkout_single_address ul li span {
+    font-weight: 600;
     color: #0b2c3d;
     text-transform: capitalize;
     width: 30%;
