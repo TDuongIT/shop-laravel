@@ -50,6 +50,45 @@
                 </ul>
             </li>
 
+            <li
+            class="dropdown {{ setActive([
+                'admin.order.*',
+                // 'admin.pending-orders',
+                // 'admin.processed-orders',
+                // 'admin.dropped-off-orders',
+                // 'admin.shipped-orders',
+                // 'admin.out-for-delivery-orders',
+                // 'admin.delivered-orders',
+                // 'admin.canceled-orders',
+            ]) }}">
+
+            <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-cart-plus"></i>
+                <span>Quản lý đơn hàng</span></a>
+            <ul class="dropdown-menu">
+                <li class="{{ setActive(['admin.order.*']) }}"><a class="nav-link"
+                        href="{{ route('admin.order.index') }}">Tất cả đơn hàng</a></li>
+                {{-- <li class="{{ setActive(['admin.pending-orders']) }}"><a class="nav-link"
+                        href="{{ route('admin.pending-orders') }}">Đơn hàng đang chờ xử lý</a></li>
+                <li class="{{ setActive(['admin.processed-orders']) }}"><a class="nav-link"
+                        href="{{ route('admin.processed-orders') }}">Đơn hàng đã được xử lý</a></li>
+                <li class="{{ setActive(['admin.dropped-off']) }}"><a class="nav-link"
+                        href="{{ route('admin.dropped-off-orders') }}">All Dropped Off Orders</a></li>
+
+                <li class="{{ setActive(['admin.shipped-orders']) }}"><a class="nav-link"
+                        href="{{ route('admin.shipped-orders') }}">Đơn hàng đã vận chuyển</a></li> --}}
+                {{-- <li class="{{ setActive(['admin.out-for-delivery-orders']) }}"><a class="nav-link"
+                        href="{{ route('admin.out-for-delivery-orders') }}">All Out For Delivery Orders</a></li> --}}
+
+{{-- 
+                <li class="{{ setActive(['admin.delivered-orders']) }}"><a class="nav-link"
+                        href="{{ route('admin.delivered-orders') }}">Đơn hàng đã giao</a></li>
+
+                <li class="{{ setActive(['admin.canceled-orders']) }}"><a class="nav-link"
+                        href="{{ route('admin.canceled-orders') }}">Đơn hàng bị hủy</a></li> --}}
+
+            </ul>
+        </li>
+
 
             <li class="dropdown {{setActive([
                 'admin.coupons.*',

@@ -10,10 +10,10 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12">
-                        <h4>payment</h4>
+                        <h4>Thanh toán</h4>
                         <ul>
                             <li><a href="{{route('home')}}">home</a></li>
-                            <li><a href="javascript:;">payment</a></li>
+                            <li><a href="javascript:;">Thanh toán</a></li>
                         </ul>
                     </div>
                 </div>
