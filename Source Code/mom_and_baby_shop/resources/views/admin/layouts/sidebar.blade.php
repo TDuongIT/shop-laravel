@@ -114,6 +114,16 @@
                 </ul>
             </li>
 
+            <li class="dropdown {{setActive([
+                'admin.reviews.*',
+            ])}}">
+                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
+                    <span>Quản lý đánh giá</span></a>
+                <ul class="dropdown-menu">
+                    <li class="{{setActive(['admin.reviews.*'])}}"><a class="nav-link" href="{{route('admin.reviews.index')}}">Đánh giá sản phẩm</a></li>
+                </ul>
+            </li>
+
             
             {{-- <li><a class="nav-link" href="blank.html"><i class="far fa-square"></i> <span>Blank Page</span></a></li> --}}
 

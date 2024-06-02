@@ -2467,7 +2467,7 @@ WEEKLY BEST ITEM START
 #wsus__weekly_best .prv_arr:hover,
 .home_blogs .nxt_arr:hover,
 .home_blogs .prv_arr:hover {
-    background: #045c9f;
+    background: #79b015;
     opacity: 1;
 }
 
@@ -2834,7 +2834,7 @@ SCROLL BUTTON START
 
 .wsus__scroll_btn:hover {
     color: #fff;
-    background: rgb(2, 82, 122);
+    background: rgb(23, 171, 55);
 }
 
 /*======================
@@ -3082,7 +3082,7 @@ PPRODUCT PAGE START
     font-size: 16px;
     color: #353535 !important;
     border: none;
-    background: #0088cc14 !important;
+    background: #e6f2e9 !important;
     text-transform: capitalize;
 }
 
@@ -3990,7 +3990,7 @@ PRODUCT DETAILS START
 .wsus__pro_det_description .nav-pills .nav-link.active,
 .wsus__pro_det_description .nav-pills .nav-link:hover {
     color: #79b015 !important;
-    background: #e5f1fc !important;
+    background: #e6f2e9 !important;
 }
 
 .wsus__description_area h2,
@@ -4025,9 +4025,9 @@ PRODUCT DETAILS START
 .wsus__pro_det_description img {
     border: 1px solid #ddd !important;
     border-radius: 5px !important;
-    height: 100% !important;
+    /* height: 100% !important; */
     object-fit: cover !important;
-    width: 100% !important;
+    /* width: 100% !important; */
     margin-top: 25px !important;
     -webkit-border-radius: 5px !important;
     -moz-border-radius: 5px !important;
@@ -4581,7 +4581,7 @@ CHECKOUT PAGE START
 }
 
 .wsus__checkout_form h5 a {
-    color: #08c;
+    color: #79b015;
     font-size: 13px;
     font-weight: 400;
     border: 1px solid #79b015;
@@ -4591,7 +4591,7 @@ CHECKOUT PAGE START
 }
 
 .wsus__checkout_form h5 a:hover {
-    background: #08c;
+    background: #79b015;
     color: #fff;
 }
 
@@ -8541,7 +8541,7 @@ header .wsus__call_text a:hover {
 }
 
 .wsus__menu_item li a:hover {
-    color: #08c !important;
+    color: #79b015 !important;
 }
 
 .wsus__mini_cart h4 span {
@@ -8580,7 +8580,7 @@ header .wsus__call_text a:hover {
 
 .wsus_menu_cat_item > li:hover > a,
 .wsus_menu_cat_droapdown > li:hover > a {
-    color: #08c !important;
+    color: #79b015 !important;
     background: none;
 }
 
@@ -8883,7 +8883,7 @@ header .wsus__call_text a:hover {
 }
 
 .wsus__single_blog_2 .wsus__blog_text_center a:hover {
-    color: #08c;
+    color: #79b015;
 }
 
 .wsus__single_blog_2 .blog_top {
@@ -9357,7 +9357,7 @@ DASHBOARD CHAT END
     margin-left: 5px;
     display: inline-block;
     font-size: 23px;
-    color: #08c;
+    color: #79b015;
     font-weight: 600;
 }
 
@@ -9365,7 +9365,7 @@ DASHBOARD CHAT END
     margin-left: 5px;
     display: inline-block;
     font-size: 30px;
-    color: #08c;
+    color: #79b015;
     font-weight: 700;
 }
 
@@ -9381,7 +9381,7 @@ DASHBOARD CHAT END
 }
 
 .login_link:hover {
-    color: #08c;
+    color: #79b015;
 }
 
 .invoice_print i {
@@ -9400,7 +9400,7 @@ DASHBOARD CHAT END
 
 a:not([href]):not([class]),
 a:not([href]):not([class]):hover {
-    color: #08c;
+    color: #79b015;
 }
 
 /* extra css end here */
@@ -9471,4 +9471,18 @@ a:not([href]):not([class]):hover {
     width: 43px;
     height: 36px;
     padding-left: 5px;
+}
+
+.text-reset:hover h5 {
+    transition: 0.3s all;
+    color: #79b015 !important;
+}
+
+.card {
+    margin-left: 15px !important;
+    padding-bottom: 12px;
+    height: 380px !important;
+}
+.card .fa-star {
+    color: #ff9933;
 }

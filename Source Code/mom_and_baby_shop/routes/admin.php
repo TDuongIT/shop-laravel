@@ -15,6 +15,7 @@ use App\Http\Controllers\Backend\ShippingRuleController;
 use App\Http\Controllers\Backend\PaymentSettingController;
 use App\Http\Controllers\Backend\CodSettingController;
 use App\Http\Controllers\Backend\OrderController;
+use App\Http\Controllers\Backend\AdminReviewController;
 
 
 // Admin Route
@@ -73,3 +74,7 @@ Route::put('cod-setting/{id}', [CodSettingController::class, 'update'])->name('c
 Route::get('payment-status', [OrderController::class, 'changePaymentStatus'])->name('payment.status');
 Route::get('order-status', [OrderController::class, 'changeOrderStatus'])->name('order.status');
 Route::resource('order', OrderController::class);
+
+//Review
+Route::get('reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
+Route::put('reviews/change-status', [AdminReviewController::class, 'changeStatus'])->name('reviews.change-status');

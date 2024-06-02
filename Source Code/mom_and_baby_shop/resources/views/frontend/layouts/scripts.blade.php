@@ -133,6 +133,61 @@
                 }
             })
         }
+        $(document).ready(function() {
+    $('.filter-btn').click(function() {
+        var filter = $(this).data('filter');
+        $.ajax({
+            url: '/products/type/' + filter,
+            method: 'GET',
+            success: function(response) {
+                var productList = '';
+                
+                $.each(response, function(index, product) {
+                    let formattedPrice = Number(product.price).toLocaleString('vi-VN', {
+                        style: 'currency',
+                        currency: 'VND'
+                    }).replace('₫', 'VNĐ');
+                    
+                    let productDetailUrl = '/product-detail/' + product.id;
+                    
+                    productList += `
+                        <div class="col-xl-2 col-6 col-sm-6 col-md-4 col-lg-3 ${product.product_type}">
+                            <a class="wsus__hot_deals__single" href="${productDetailUrl}">
+                                <div class="wsus__hot_deals__single_img">
+                                    <img src="${product.main_image}" alt="${product.name}" class="img-fluid w-100">
+                                </div>
+                                <div class="wsus__hot_deals__single_text">
+                                    <h5 class="d-inline-block text-truncate text-ellipsis" style="max-width: 150px;" data-toggle="tooltip" data-placement="top" title="${product.name}">${product.name}</h5>
+                                    <p class="wsus__rating">
+                                        ${renderRating(product.reviews_avg)}
+                                    </p>
+                                    <p class="wsus__tk">${formattedPrice}</p>
+                                </div>
+                            </a>
+                        </div>`;
+                });
+                $('#product-list').html(productList);
+                $('.filter-btn').removeClass('active');
+                $('[data-filter="' + filter + '"]').addClass('active');
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+    });
+
+    function renderRating(rating) {
+        var stars = '';
+        for (var i = 1; i <= 5; i++) {
+            if (i <= Math.round(rating)) {
+                stars += '<i class="fas fa-star"></i>';
+            } else {
+                stars += '<i class="far fa-star"></i>';
+            }
+        }
+        return stars;
+    }
+});
 
 
 

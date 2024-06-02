@@ -9,6 +9,10 @@ class Product extends Model
 {
     use HasFactory;
 
+    public function orderProducts()
+    {
+        return $this->hasMany(OrderProduct::class);
+    }
     public function category()
     {
         return $this->belongsTo(Category::class);
@@ -22,5 +26,10 @@ class Product extends Model
     public function brand()
     {
         return $this->belongsTo(Brand::class);
+    }
+    
+    public function reviews()
+    {
+        return $this->hasMany(ProductReview::class);
     }
 }

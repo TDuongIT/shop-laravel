@@ -4,15 +4,15 @@
             <div class="col-xl-3 col-sm-6 col-lg-3 pe-lg-0">
                 <div class="wsus__home_services_single home_service_single_2 border_left">
                     <i class="fal fa-truck"></i>
-                    <h5>Free Worldwide Shipping</h5>
-                    <p>Free shipping coast for all country</p>
+                    <h5>Miến phí vận chuyển</h5>
+                    <p>Đơn hàng có giá trị từ 1 triệu đồng</p>
                 </div>
             </div>
             <div class="col-xl-3 col-sm-6 col-lg-3 pe-lg-0">
                 <div class="wsus__home_services_single home_service_single_2">
                     <i class="fal fa-headset"></i>
-                    <h5>24/7 Customer Support</h5>
-                    <p>Friendly 24/7 customer support</p>
+                    <h5>Liên hệ tư vấn</h5>
+                    <p>Trực tuyến 24/7</p>
                 </div>
             </div>
             <div class="col-xl-3 col-sm-6 col-lg-3 pe-lg-0">
@@ -25,8 +25,8 @@
             <div class="col-xl-3 col-sm-6 col-lg-3">
                 <div class="wsus__home_services_single home_service_single_2">
                     <i class="fal fa-credit-card"></i>
-                    <h5>Secure Online Payment</h5>
-                    <p>We posess SSL / Secure Certificate</p>
+                    <h5>Thanh toán trực tuyến</h5>
+                    <p>Nhanh chóng, an toàn</p>
                 </div>
             </div>
         </div>

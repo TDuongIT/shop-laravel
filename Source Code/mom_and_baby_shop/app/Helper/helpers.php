@@ -12,7 +12,7 @@ function setActive(array $route){
 
 function checkDiscount($product){
     $currentDate = date('Y-m-d');
-    if($product->offer_price > 0 && $currentDate >= $product->offer_start_date && $currentDate <= $product->offer_end_date){
+    if($product->price > 0 && $currentDate >= $product->offer_start_date && $currentDate <= $product->offer_end_date){
         return true;    
     }
     return false;
@@ -99,4 +99,9 @@ function getShippingFee(){
 
 function getFinalPayableAmount(){
     return  getMainCartTotal() + getShippingFee();
+}
+
+function limitText($text, $limit = 20)
+{
+    return \Str::limit($text, $limit);
 }

@@ -12,6 +12,8 @@ use App\Http\Controllers\Frontend\UserAddressController;
 use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\CheckOutController;
 use App\Http\Controllers\Frontend\PaymentController;
+use App\Http\Controllers\Frontend\ReviewController;
+
 
 
 /*
@@ -39,7 +41,14 @@ Route::get('admin/login', [AdminController::class, 'login'])->name('admin.login'
 
 Route::get('flash-sale',[FlashSaleController::class, 'index'])->name('flash-sale');
 
+Route::get('products', [FrontendProductController::class, 'productsIndex'])->name('products.index');
 Route::get('product-detail/{id}',[FrontendProductController::class, 'showProduct'])->name('product-detail');
+
+Route::post('review', [ReviewController::class, 'create'])->name('review.create');
+
+// routes/web.php
+Route::get('/products/type/{type}', [Homecontroller::class, 'filterByType'])->name('products.filterByType');
+
 
 Route::post('add-to-cart',[CartController::class, 'addToCart'])->name('add-to-cart');
 Route::get('cart-details',[CartController::class, 'cartDetails'])->name('cart-details');
