@@ -13,6 +13,7 @@ use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\CheckOutController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\ReviewController;
+use App\Http\Controllers\Frontend\BlogController;
 
 
 
@@ -44,7 +45,10 @@ Route::get('flash-sale',[FlashSaleController::class, 'index'])->name('flash-sale
 Route::get('products', [FrontendProductController::class, 'productsIndex'])->name('products.index');
 Route::get('product-detail/{id}',[FrontendProductController::class, 'showProduct'])->name('product-detail');
 
-Route::post('review', [ReviewController::class, 'create'])->name('review.create');
+
+
+Route::get('blog-details/{id}', [BlogController::class, 'blogDetails'])->name('blog-details');
+Route::get('blog', [BlogController::class, 'blog'])->name('blog');
 
 // routes/web.php
 Route::get('/products/type/{type}', [Homecontroller::class, 'filterByType'])->name('products.filterByType');
@@ -80,5 +84,9 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => 'user', 'as' => 
     Route::get('payment-success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');
 
     Route::get('cod/payment', [PaymentController::class, 'payWithCod'])->name('cod.payment');
+    Route::post('review', [ReviewController::class, 'create'])->name('review.create');
+
+    Route::post('blog-comment', [BlogController::class, 'comment'])->name('blog-comment');
+
 
 });

@@ -12,7 +12,7 @@
                     <div class="col-12">
                         <h4>Phương thức thanh toán</h4>
                         <ul>
-                            <li><a href="{{route('home')}}">home</a></li>
+                            <li><a href="{{route('home')}}">Trang chủ</a></li>
                             <li><a href="javascript:;">Phương thức thanh toán</a></li>
                         </ul>
                     </div>

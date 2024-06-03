@@ -93,34 +93,43 @@
             <li class="dropdown {{setActive([
                 'admin.coupons.*',
                 'admin.flash-sale.index',
+                'admin.shipping-rule.*',
+                'admin.slider.*'
             ])}}">
                 <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
-                    <span>Quản lý ưu đãi</span></a>
+                    <span>Quản lý thương mại</span></a>
                 <ul class="dropdown-menu">
                     <li class="{{setActive(['admin.flash-sale.index'])}}"><a class="nav-link" href="{{route('admin.flash-sale.index')}}">Sản phẩm giảm giá</a></li>
                     <li class="{{setActive(['admin.coupons.*'])}}"><a class="nav-link" href="{{route('admin.coupons.index')}}">Mã giảm giá</a></li>
                     <li class="{{setActive(['admin.shipping-rule.*'])}}"><a class="nav-link" href="{{route('admin.shipping-rule.index')}}">Phí vận chuyển</a></li>
                     <li class="{{setActive(['admin.payment-settings.*']) }}"><a class="nav-link" href="{{ route('admin.payment-settings.index') }}">Phương thức thanh toán</a></li>
-                </ul>
-            </li>
-
-            <li class="dropdown {{setActive([
-                'admin.slider.*',
-            ])}}">
-                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
-                    <span>Quản lý trang web</span></a>
-                <ul class="dropdown-menu">
                     <li class="{{setActive(['admin.slider.*'])}}"><a class="nav-link" href="{{route('admin.slider.index')}}">Slider</a></li>
                 </ul>
             </li>
 
+
+
             <li class="dropdown {{setActive([
                 'admin.reviews.*',
+                'admin.blog-comments.index'
             ])}}">
                 <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
                     <span>Quản lý đánh giá</span></a>
                 <ul class="dropdown-menu">
                     <li class="{{setActive(['admin.reviews.*'])}}"><a class="nav-link" href="{{route('admin.reviews.index')}}">Đánh giá sản phẩm</a></li>
+                    <li class="{{ setActive(['admin.blog-comments.index']) }}"><a class="nav-link"
+                        href="{{ route('admin.blog-comments.index') }}">Bình luận bài viết</a></li>
+                </ul>
+            </li>
+            <li
+                class="dropdown {{ setActive(['admin.blog-category.*','admin.blog.*']) }}">
+                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i
+                        class="fab fa-blogger-b"></i> <span>Quản lý bài viết</span></a>
+                <ul class="dropdown-menu">
+                    <li class="{{ setActive(['admin.blog-category.*']) }}"><a class="nav-link"
+                            href="{{ route('admin.blog-category.index') }}">Danh mục bài viết</a></li>
+                    <li class="{{ setActive(['admin.blog.*']) }}"><a class="nav-link"
+                        href="{{ route('admin.blog.index') }}">Bài viết</a></li>
                 </ul>
             </li>
 

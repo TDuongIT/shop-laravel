@@ -2,17 +2,20 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\BlogCategoryDataTable;
 use App\Http\Controllers\Controller;
+use App\Models\BlogCategory;
 use Illuminate\Http\Request;
+use Str;
 
 class BlogCategoryController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(BlogCategoryDataTable $dataTable)
     {
-        //
+        return $dataTable->render('admin.blog.blog-category.index');
     }
 
     /**
@@ -20,7 +23,7 @@ class BlogCategoryController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.blog.blog-category.create');
     }
 
     /**
@@ -28,23 +31,30 @@ class BlogCategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => ['required', 'max:200', 'unique:blog_categories']
+        ],[
+            'name.unique' => 'Category already exist!'
+        ]);
+
+        $category = new BlogCategory();
+        $category->name = $request->name;
+        $category->status = $request->status;
+        $category->save();
+
+        toastr('Thêm danh mục bài viết thành công!', 'success', 'success');
+
+        return redirect()->route('admin.blog-category.index');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
     {
-        //
+        $category = BlogCategory::findOrFail($id);
+        return view('admin.blog.blog-category.edit', compact('category'));
     }
 
     /**
@@ -52,7 +62,20 @@ class BlogCategoryController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'name' => ['required', 'max:200', 'unique:blog_categories,name,'.$id]
+        ],[
+            'name.unique' => 'Category already exist!'
+        ]);
+
+        $category = BlogCategory::findOrFail($id);
+        $category->name = $request->name;
+        $category->status = $request->status;
+        $category->save();
+
+        toastr('Cập nhật thành công!', 'success', 'success');
+
+        return redirect()->route('admin.blog-category.index');
     }
 
     /**
@@ -60,6 +83,18 @@ class BlogCategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $category = BlogCategory::findOrFail($id);
+        $category->delete();
+
+        return response(['status' => 'success', 'message' => 'Xóa thành công!']);
+    }
+
+    public function changeStatus(Request $request)
+    {
+        $category = BlogCategory::findOrFail($request->id);
+        $category->status = $request->status == 'true' ? 1 : 0;
+        $category->save();
+
+        return response(['message' => 'Trạng thái đã được thay đổi!']);
     }
 }

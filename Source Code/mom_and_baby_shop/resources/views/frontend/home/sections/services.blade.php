@@ -18,8 +18,8 @@
             <div class="col-xl-3 col-sm-6 col-lg-3 pe-lg-0">
                 <div class="wsus__home_services_single home_service_single_2">
                     <i class="far fa-exchange-alt"></i>
-                    <h5>Money Back Guarantee</h5>
-                    <p>We return money within 30 days</p>
+                    <h5>Đảm bảo chất lượng</h5>
+                    <p>Được kiểm định bởi bộ y tế</p>
                 </div>
             </div>
             <div class="col-xl-3 col-sm-6 col-lg-3">

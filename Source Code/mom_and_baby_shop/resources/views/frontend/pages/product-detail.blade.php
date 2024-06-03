@@ -400,7 +400,7 @@
                                                     @if ($isBrought === true)
                                                     <div class="wsus__post_comment rev_mar" id="sticky_sidebar3">
                                                         <h4>Viết bình luận</h4>
-                                                        <form action="{{route('review.create')}}" enctype="multipart/form-data" method="POST">
+                                                        <form action="{{route('user.review.create')}}" enctype="multipart/form-data" method="POST">
                                                             @csrf
                                                             <p class="rating">
                                                                 <span>Đánh giá số sao : </span>

@@ -73,11 +73,6 @@ class PaymentController extends Controller
 
     public function payWithCod(Request $request)
     {
-        $codPaySetting = CodSetting::first();
-        if($codPaySetting->status == 0){
-            return redirect()->back();
-        }
-
         // amount calculation
        $total = getFinalPayableAmount();
        $payableAmount = round($total, 2);

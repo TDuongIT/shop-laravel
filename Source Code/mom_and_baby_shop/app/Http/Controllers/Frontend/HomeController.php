@@ -9,6 +9,7 @@ use App\Models\FlashSale;
 use App\Models\FlashSaleItem;
 use App\Models\ProductReview;
 use App\Models\Order;
+use App\Models\Blog;
 
 use App\Models\Brand;
 use App\Models\Category;
@@ -40,6 +41,8 @@ class HomeController extends Controller
         ->orderByDesc('order_products_count')
         ->take(5)
         ->get();
+        $recentBlogs = Blog::where('status',1)->orderBy('id', 'DESC')->take(8)->get();
+
         return view('frontend.home.home', compact(
             'productsNew',
             'sliders',
@@ -49,7 +52,8 @@ class HomeController extends Controller
             'milkProducts',
             'diaperProducts',
             'topRatedProducts',
-            'bestSaleProducts'
+            'bestSaleProducts',
+            'recentBlogs'
         ));
     }
     public function filterByType($type)

@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('cod_settings', function (Blueprint $table) {
+        Schema::create('blog_comments', function (Blueprint $table) {
             $table->id();
-            $table->boolean('status');
+            $table->integer('user_id');
+            $table->integer('blog_id');
+            $table->text('comment');
             $table->timestamps();
         });
     }
@@ -23,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('cod_settings');
+        Schema::dropIfExists('blog_comments');
     }
 };

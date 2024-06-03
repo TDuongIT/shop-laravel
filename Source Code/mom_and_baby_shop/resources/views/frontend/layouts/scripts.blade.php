@@ -133,7 +133,18 @@
                 }
             })
         }
-        $(document).ready(function() {
+        function renderRating(rating) {
+        var stars = '';
+        for (var i = 1; i <= 5; i++) {
+            if (i <= Math.round(rating)) {
+                stars += '<i class="fas fa-star"></i>';
+            } else {
+                stars += '<i class="far fa-star"></i>';
+            }
+        }
+        return stars;
+    }
+
     $('.filter-btn').click(function() {
         var filter = $(this).data('filter');
         $.ajax({
@@ -141,15 +152,16 @@
             method: 'GET',
             success: function(response) {
                 var productList = '';
-                
+
                 $.each(response, function(index, product) {
+                    console.log(product);
                     let formattedPrice = Number(product.price).toLocaleString('vi-VN', {
                         style: 'currency',
                         currency: 'VND'
                     }).replace('₫', 'VNĐ');
-                    
+
                     let productDetailUrl = '/product-detail/' + product.id;
-                    
+
                     productList += `
                         <div class="col-xl-2 col-6 col-sm-6 col-md-4 col-lg-3 ${product.product_type}">
                             <a class="wsus__hot_deals__single" href="${productDetailUrl}">
@@ -175,20 +187,6 @@
             }
         });
     });
-
-    function renderRating(rating) {
-        var stars = '';
-        for (var i = 1; i <= 5; i++) {
-            if (i <= Math.round(rating)) {
-                stars += '<i class="fas fa-star"></i>';
-            } else {
-                stars += '<i class="far fa-star"></i>';
-            }
-        }
-        return stars;
-    }
-});
-
 
 
     })
