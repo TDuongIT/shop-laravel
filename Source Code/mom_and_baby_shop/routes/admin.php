@@ -19,6 +19,9 @@ use App\Http\Controllers\Backend\AdminReviewController;
 use App\Http\Controllers\Backend\BlogCategoryController;
 use App\Http\Controllers\Backend\BlogController;
 use App\Http\Controllers\Backend\BlogCommentController;
+use App\Http\Controllers\Backend\CustomerListController;
+use App\Http\Controllers\Backend\ManageUserController;
+
 
 
 
@@ -70,9 +73,6 @@ Route::resource('coupons', CouponController::class);
 Route::put('shipping-rule/change-status', [ShippingRuleController::class, 'changeStatus'])->name('shipping-rule.change-status');
 Route::resource('shipping-rule', ShippingRuleController::class);
 
-//Payment
-Route::get('payment-settings', [PaymentSettingController::class, 'index'])->name('payment-settings.index');
-Route::put('cod-setting/{id}', [CodSettingController::class, 'update'])->name('cod-setting.update');
 
 //Order
 Route::get('payment-status', [OrderController::class, 'changePaymentStatus'])->name('payment.status');
@@ -92,3 +92,8 @@ Route::resource('blog-category', BlogCategoryController::class);
 
 Route::put('blog/status-change', [BlogController::class, 'changeStatus'])->name('blog.status-change');
 Route::resource('blog', BlogController::class);
+
+Route::get('customer', [CustomerListController::class, 'index'])->name('customer.index');
+Route::put('customer/status-change', [CustomerListController::class, 'changeStatus'])->name('customer.status-change');
+Route::get('manage-user', [ManageUserController::class, 'index'])->name('manage-user.index');
+Route::post('manage-user', [ManageUserController::class, 'create'])->name('manage-user.create');

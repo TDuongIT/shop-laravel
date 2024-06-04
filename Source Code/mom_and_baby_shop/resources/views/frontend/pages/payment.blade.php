@@ -40,7 +40,9 @@
                                 <button class="nav-link common_btn active" id="v-pills-profile-tab" data-bs-toggle="pill"
                                 data-bs-target="#v-pills-cod" type="button" role="tab"
                                 aria-controls="v-pills-stripe" aria-selected="false">COD</button>
-
+                                <button class="nav-link common_btn" id="v-pills-profile-tab" data-bs-toggle="pill"
+                                data-bs-target="#v-pills-vnpay" type="button" role="tab"
+                                aria-controls="v-pills-stripe" aria-selected="false">Thanh toán online bằng VN-Pay</button>
 
                             </div>
                         </div>
@@ -49,20 +51,20 @@
                         <div class="tab-content" id="v-pills-tabContent" id="sticky_sidebar">
   
 
-                            {{-- <div class="tab-pane fade show active" id="v-pills-paypal" role="tabpanel"
+                            <div class="tab-pane fade show active" id="v-pills-cod" role="tabpanel"
                             aria-labelledby="v-pills-home-tab">
                                 <div class="row">
                                     <div class="col-xl-12 m-auto">
                                         <div class="wsus__payment_area">
-                                            <a class="nav-link common_btn text-center" href="">Pay with Paypal</a>
+                                            <a class="nav-link common_btn text-center" href="{{route('user.cod.payment')}}">Đặt hàng</a>
                                         </div>
                                     </div>
                                 </div>
-                            </div> --}}
+                            </div>
 
 
 
-                            @include('frontend.pages.payment-gateway.cod')
+                            @include('frontend.pages.payment-gateway.vnpay')
 
 
 

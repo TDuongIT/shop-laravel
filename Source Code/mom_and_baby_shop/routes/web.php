@@ -81,9 +81,12 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => 'user', 'as' => 
     Route::post('checkout/address-create', [CheckOutController::class, 'createAddress'])->name('checkout.address.create');
     Route::post('checkout/form-submit', [CheckOutController::class, 'checkOutFormSubmit'])->name('checkout.form-submit');
     Route::get('payment', [PaymentController::class, 'index'])->name('payment');
-    Route::get('payment-success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');
 
+    Route::get('payment-success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');
     Route::get('cod/payment', [PaymentController::class, 'payWithCod'])->name('cod.payment');
+    Route::get('vnpay-payment-success', [PaymentController::class, 'paymentVnPaySuccess'])->name('vnpay-payment.success');
+    Route::post('vnpay/payment', [PaymentController::class, 'payWithVnPay'])->name('vnpay.payment');
+
     Route::post('review', [ReviewController::class, 'create'])->name('review.create');
 
     Route::post('blog-comment', [BlogController::class, 'comment'])->name('blog-comment');

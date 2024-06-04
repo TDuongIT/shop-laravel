@@ -102,7 +102,6 @@
                     <li class="{{setActive(['admin.flash-sale.index'])}}"><a class="nav-link" href="{{route('admin.flash-sale.index')}}">Sản phẩm giảm giá</a></li>
                     <li class="{{setActive(['admin.coupons.*'])}}"><a class="nav-link" href="{{route('admin.coupons.index')}}">Mã giảm giá</a></li>
                     <li class="{{setActive(['admin.shipping-rule.*'])}}"><a class="nav-link" href="{{route('admin.shipping-rule.index')}}">Phí vận chuyển</a></li>
-                    <li class="{{setActive(['admin.payment-settings.*']) }}"><a class="nav-link" href="{{ route('admin.payment-settings.index') }}">Phương thức thanh toán</a></li>
                     <li class="{{setActive(['admin.slider.*'])}}"><a class="nav-link" href="{{route('admin.slider.index')}}">Slider</a></li>
                 </ul>
             </li>
@@ -133,7 +132,21 @@
                 </ul>
             </li>
 
-            
+            <li
+                class="dropdown {{ setActive([
+                    'admin.customer.index',
+                    'admin.manage-user.index',
+                ]) }}">
+                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-users"></i>
+                    <span>Quản lý người dùng</span></a>
+                <ul class="dropdown-menu">
+                    <li class="{{ setActive(['admin.customer.index']) }}"><a class="nav-link"
+                            href="{{ route('admin.customer.index') }}">Khách hàng</a></li>
+                    <li class="{{ setActive(['admin.manage-user.index']) }}"><a class="nav-link"
+                        href="{{ route('admin.manage-user.index') }}">Tạo tài khoản</a></li>
+
+                </ul>
+            </li>
             {{-- <li><a class="nav-link" href="blank.html"><i class="far fa-square"></i> <span>Blank Page</span></a></li> --}}
 
         </ul>
