@@ -111,7 +111,13 @@ class CartController extends Controller
     public function removeSidebarProduct(Request $request)
     {
         Cart::remove($request->rowId);
-
+        
+        if (Cart::count() === 0) {
+            if (Session::has('coupon')) {
+                Session::forget('coupon');
+            }
+        }
+    
         return response(['status' => 'success', 'message' => 'Sản phẩm đã được xóa khỏi giỏ hàng!']);
     }
 

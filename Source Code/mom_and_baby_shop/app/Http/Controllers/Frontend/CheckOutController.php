@@ -9,16 +9,23 @@ use App\Models\UserAddress;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Session;
+use Cart;
+
 
 
 class CheckOutController extends Controller
 {
     public function index()
     {
-        $addressUser = UserAddress::where('user_id', Auth::user()->id)->get();
-        $addresses = json_decode(Storage::get('vietnam-provinces.json'), true);
-        $shippingMethods = ShippingRule::where('status', 1)->get();
-        return view('frontend.pages.checkout', compact('addressUser','addresses', 'shippingMethods'));
+        if(Cart::count() > 0){
+            $addressUser = UserAddress::where('user_id', Auth::user()->id)->get();
+            $addresses = json_decode(Storage::get('vietnam-provinces.json'), true);
+            $shippingMethods = ShippingRule::where('status', 1)->get();
+            return view('frontend.pages.checkout', compact('addressUser','addresses', 'shippingMethods'));
+        }
+        toastr('Giỏ hàng đang trống, không thể thực thanh toán!', 'error', 'Lỗi');
+        return redirect()->back();
+
     }
 
     public function createAddress(Request $request)

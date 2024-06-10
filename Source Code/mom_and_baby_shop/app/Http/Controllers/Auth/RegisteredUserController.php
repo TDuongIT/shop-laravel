@@ -15,9 +15,6 @@ use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
-    /**
-     * Display the registration view.
-     */
     public function create(): View
     {
         return view('auth.register');
@@ -28,11 +25,12 @@ class RegisteredUserController extends Controller
      *
      * @throws \Illuminate\Validation\ValidationException
      */
+
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:' . User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
@@ -40,12 +38,21 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'status' => 'inactive',
         ]);
 
-        event(new Registered($user));
+        
 
-        Auth::login($user);
+        if ($user) {
+            Auth::login($user);
+            $user->sendEmailVerificationNotification();
+            toastr('Đăng ký thành công, vui lòng kiểm tra email để xác thực tài khoản', 'success', 'success');
+        } else {
+            toastr('Đã xảy ra lỗi khi đăng ký', 'error', 'error');
+            return back();
+        }
 
-        return redirect(RouteServiceProvider::HOME);
+        return redirect()->route('login');
     }
+
 }

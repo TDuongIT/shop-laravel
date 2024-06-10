@@ -8,7 +8,7 @@
         </div>
         <ul class="sidebar-menu">
             <li class="menu-header">Dashboard</li>
-            <li class="dropdown active">
+            <li class="dropdown">
                 <a href="{{route('admin.dashboard')}}" class="nav-link "><i class="fas fa-fire"></i><span>Dashboard</span></a>
 
             </li>
@@ -131,6 +131,10 @@
                         href="{{ route('admin.blog.index') }}">Bài viết</a></li>
                 </ul>
             </li>
+
+            <li><a class="nav-link {{ setActive(['admin.revenue.index']) }}"
+                href="{{ route('admin.revenue.index') }}"><i class="fas fa-user"></i>
+                <span>Thống kê</span></a></li>
 
             <li
                 class="dropdown {{ setActive([

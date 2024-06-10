@@ -11,18 +11,20 @@ use Illuminate\Http\RedirectResponse;
 class VerifyEmailController extends Controller
 {
     /**
-     * Mark the authenticated user's email address as verified.
+     * Đánh dấu địa chỉ email của người dùng đã xác thực.
      */
     public function __invoke(EmailVerificationRequest $request): RedirectResponse
     {
         if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->intended(RouteServiceProvider::HOME.'?verified=1');
+            return redirect()->route('login')->with('verified', true);
         }
 
         if ($request->user()->markEmailAsVerified()) {
             event(new Verified($request->user()));
+            $request->user()->update(['status' => 'active']);
+            
+            return redirect()->route('login')->with('verified', true);
         }
-
-        return redirect()->intended(RouteServiceProvider::HOME.'?verified=1');
     }
 }
+

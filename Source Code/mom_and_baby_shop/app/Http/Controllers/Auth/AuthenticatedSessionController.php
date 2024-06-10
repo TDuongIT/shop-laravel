@@ -26,12 +26,19 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
-
+    
         $request->session()->regenerate();
-
-        if($request->user()->role === 'admin'){
+    
+        // if ($request->user()->status !== 'active') {
+        //     // Đăng xuất người dùng và chuyển hướng tới trang đăng nhập với thông báo lỗi
+        //     Auth::logout();
+        //     return redirect()->route('login')->withErrors(['message' => 'Tài khoản của bạn chưa được kích hoạt. Vui lòng kiểm tra email để xác thực.']);
+        // }
+    
+        if ($request->user()->role === 'admin') {
             return redirect()->intended('/admin/dashboard');
         }
+    
         return redirect()->intended(RouteServiceProvider::HOME);
     }
 

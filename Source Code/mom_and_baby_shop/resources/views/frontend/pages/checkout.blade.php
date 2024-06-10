@@ -91,10 +91,16 @@
                         <div class="wsus__order_details_summery">
                             <p>Tổng tiền sản phẩm: <span>{{ number_format(getCartTotal(), 0, ',', '.') }} VNĐ</span></p>
                             <p>Phí vận chuyển(+): <span id="shipping_fee">0</span></p>
-                            <p>Giảm giá(-): <span>{{ number_format(getCartDiscount(), 0, ',', '.') }} VNĐ</span></p>
-                            <p><b>Tổng tiền cần thanh toán:</b> <span><b id="total_amount"
+                            <p>Giảm giá: <span id="discount">{{number_format(getCartDiscount(), 0, ',', '.')}} VNĐ</span></p>
+
+                            <form id="coupon_form" class="d-flex">
+                                <input type="text" placeholder="Mã giảm giá" name="coupon_code" value="{{session()->has('coupon') ? session()->get('coupon')['coupon_code'] : ''}}">
+                                <button type="submit" class="common_btn btn">Dùng</button>
+                            </form>
+                            <p class="total"><b>Tổng tiền cần thanh toán:</b> <span><b id="total_amount"
                                         data-id="{{ getMainCartTotal() }}">{{ number_format(getMainCartTotal(), 0, ',', '.') }}
                                         VNĐ</b></span></p>
+  
                         </div>
                         <div class="terms_area">
                             <div class="form-check">
@@ -338,6 +344,50 @@
                     }
                 });
             });
+
+            $('#coupon_form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = $(this).serialize();
+
+                $.ajax({
+                    method: 'GET',
+                    url: "{{ route('apply-coupon') }}",
+                    data: formData,
+                    success: function(data) {
+                        if (data.status === 'error') {
+                            toastr.error(data.message);
+                        } else if (data.status === 'success') {
+                            calculateCouponDiscount();
+                            toastr.success(data.message);
+                        }
+                    },
+                    error: function(data) {
+                        console.log(data);
+                    }
+                })
+            });
+
+            function calculateCouponDiscount() {
+            $.ajax({
+                method: 'GET',
+                url: "{{ route('coupon-calculation') }}",
+                success: function(data) {
+                    if (data.status === 'success') {
+                        $('#discount').text(formatCurrency(data.discount));
+
+                        // Update the total amount
+                        let currentTotalAmount = parseFloat($('#total_amount').data('id'));
+                        let newTotalAmount = currentTotalAmount - parseFloat(data.discount);
+                        $('#total_amount').text(formatCurrency(newTotalAmount)).data('id', newTotalAmount);
+                    }
+                },
+                error: function(data) {
+                    console.log(data);
+                }
+            });
+        }
+
+                
         });
     </script>
 @endpush

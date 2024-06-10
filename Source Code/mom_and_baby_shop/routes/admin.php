@@ -21,6 +21,7 @@ use App\Http\Controllers\Backend\BlogController;
 use App\Http\Controllers\Backend\BlogCommentController;
 use App\Http\Controllers\Backend\CustomerListController;
 use App\Http\Controllers\Backend\ManageUserController;
+use App\Http\Controllers\Backend\RevenueController;
 
 
 
@@ -97,3 +98,4 @@ Route::get('customer', [CustomerListController::class, 'index'])->name('customer
 Route::put('customer/status-change', [CustomerListController::class, 'changeStatus'])->name('customer.status-change');
 Route::get('manage-user', [ManageUserController::class, 'index'])->name('manage-user.index');
 Route::post('manage-user', [ManageUserController::class, 'create'])->name('manage-user.create');
+Route::get('revenue', [RevenueController::class, 'index'])->name('revenue.index');
