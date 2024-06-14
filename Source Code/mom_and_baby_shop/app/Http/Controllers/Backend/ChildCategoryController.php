@@ -8,6 +8,7 @@ use App\DataTables\ChildCategoryDatatable;
 use App\Models\Category;
 use App\Models\SubCategory;
 use App\Models\ChildCategory;
+use App\Models\Product;
 
 
 
@@ -112,6 +113,11 @@ class ChildCategoryController extends Controller
     public function destroy(string $id)
     {
         $childCategory = ChildCategory::findOrFail($id);
+        $productChildCategory = Product::where('child_category_id', $childCategory->id)->count();
+        // dd($productChildCategory);
+        if($productChildCategory > 0){
+            return response(['status' => 'error', 'message' => 'Vui lòng xóa sản phẩm chứa danh mục con này trước khi xóa danh mục con!']);
+        }
         $childCategory->delete();
         return response(['status' => 'success', 'message' => 'Xóa danh mục thành công!']);
 

@@ -92,7 +92,7 @@ class ChildCategoryDataTable extends DataTable
             Column::make('id'),
             Column::make('name')->title('Tên'),
             Column::make('category')->title('Danh mục'),
-            Column::make('sub_category')->title('Danh mục con'),
+            Column::make('sub_category')->title('Danh mục phụ'),
             Column::make('status')->title('Trạng thái'),
             Column::computed('action')
             ->exportable(false)

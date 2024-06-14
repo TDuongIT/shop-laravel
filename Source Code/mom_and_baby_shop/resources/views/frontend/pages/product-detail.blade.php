@@ -149,11 +149,10 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12">
-                        <h4>products details</h4>
+                        <h4>Chi tiết sản phẩm</h4>
                         <ul>
-                            <li><a href="#">home</a></li>
-                            <li><a href="#">peoduct</a></li>
-                            <li><a href="#">product details</a></li>
+                            <li><a href="{{route('home')}}">Trang chủ</a></li>
+                            <li><a href="javascript:;">Chi tiết sản phẩm</a></li>
                         </ul>
                     </div>
                 </div>
@@ -242,9 +241,6 @@
                                 
                                 <ul class="wsus__button_area">
                                     <li><button type="submit" class="add_cart" href="#">Thêm vào giỏ hàng</button></li>
-                                    <li><a class="buy_now" href="#">Mua ngay</a></li>
-                                    <li><a href="#"><i class="fal fa-heart"></i></a></li>
-                                    <li><a href="#"><i class="far fa-random"></i></a></li>
                                 </ul>
                             </form>
                                 <p class="brand_model"><span>Thương hiệu :</span> {{$product->brand->name}}</p>
@@ -257,21 +253,21 @@
                                 <li>
                                     <span><i class="fal fa-truck"></i></span>
                                     <div class="text">
-                                        <h4>Return Available</h4>
+                                        <h4>Vận chuyển nhanh</h4>
                                         <!-- <p>Lorem Ipsum is simply dummy text of the printing</p> -->
                                     </div>
                                 </li>
                                 <li>
                                     <span><i class="far fa-shield-check"></i></span>
                                     <div class="text">
-                                        <h4>Secure Payment</h4>
+                                        <h4>Thanh toán an toàn</h4>
                                         <!-- <p>Lorem Ipsum is simply dummy text of the printing</p> -->
                                     </div>
                                 </li>
                                 <li>
                                     <span><i class="fal fa-envelope-open-dollar"></i></span>
                                     <div class="text">
-                                        <h4>Warranty Available</h4>
+                                        <h4>Giá niêm yết</h4>
                                         <!-- <p>Lorem Ipsum is simply dummy text of the printing</p> -->
                                     </div>
                                 </li>
@@ -317,30 +313,7 @@
                                                 {!! $product->long_desc !!}
                                             </div>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-xl-4 col-md-4">
-                                                <div class="description_single">
-                                                    <h6><span>1</span> Free Shipping & Return</h6>
-                                                    <p>We offer free shipping for products on orders above 50$ and
-                                                        offer
-                                                        free delivery for all orders in US.</p>
-                                                </div>
-                                            </div>
-                                            <div class="col-xl-4 col-md-4">
-                                                <div class="description_single">
-                                                    <h6><span>2</span> Free and Easy Returns</h6>
-                                                    <p>We guarantee our products and you could get back all of your
-                                                        money anytime you want in 30 days.</p>
-                                                </div>
-                                            </div>
-                                            <div class="col-xl-4 col-md-4">
-                                                <div class="description_single">
-                                                    <h6><span>3</span> Special Financing </h6>
-                                                    <p>Get 20%-50% off items over 50$ for a month or over 250$ for a
-                                                        year with our special credit card.</p>
-                                                </div>
-                                            </div>
-                                        </div>
+
                                     </div>
                                 </div>
 

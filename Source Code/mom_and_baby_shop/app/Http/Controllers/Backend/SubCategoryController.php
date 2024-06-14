@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\SubCategory;
 use App\Models\ChildCategory;
+use App\Models\Product;
 
 class SubCategoryController extends Controller
 {
@@ -94,8 +95,12 @@ class SubCategoryController extends Controller
     {
         $subCategory = SubCategory::findOrFail($id);
         $childCategory = ChildCategory::where('sub_category_id', $subCategory->id)->count();
+        $productSubCategory = Product::where('sub_category_id', $subCategory->id)->count();
+        
         if($childCategory > 0){
             return response(['status' => 'error', 'message' => 'Danh mục phụ chứa các danh mục con, để xóa danh mục phụ này, bạn phải xóa các danh mục con trước!']);
+        }elseif($productSubCategory > 0){
+            return response(['status' => 'error', 'message' => 'Vui lòng xóa sản phẩm chứa danh mục phụ này trước khi xóa danh mục phụ!']);
         }
         $subCategory->delete();
         return response(['status' => 'success', 'message' => 'Xóa danh mục thành công!']);

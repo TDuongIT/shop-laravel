@@ -14,6 +14,7 @@ use App\Http\Controllers\Frontend\CheckOutController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\ReviewController;
 use App\Http\Controllers\Frontend\BlogController;
+use App\Http\Controllers\Frontend\UserOrderController;
 
 
 
@@ -76,6 +77,10 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => 'user', 'as' => 
     Route::get('get-districts', [UserAddressController::class, 'getDistricts'])->name('get-districts');
     Route::get('get-wards', [UserAddressController::class, 'getWards'])->name('get-wards');
     Route::resource('address', UserAddressController::class);
+
+    Route::get('orders', [UserOrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/show/{id}', [UserOrderController::class, 'show'])->name('orders.show');
+    Route::post('orders/order/{id}', [UserOrderController::class, 'cancelOrder'])->name('orders.cancel');
 
     Route::get('checkout', [CheckOutController::class, 'index'])->name('checkout');
     Route::post('checkout/address-create', [CheckOutController::class, 'createAddress'])->name('checkout.address.create');

@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="{{asset('frontend/assets/modules/select2/dist/css/select2.min.css')}}">
 
   <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <link rel="stylesheet" href="//cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+
 
 
   <link rel="stylesheet" href="{{asset('frontend/css/style.css')}}">
@@ -106,6 +108,7 @@
   <script src="{{asset('frontend/assets/modules/select2/dist/js/select2.full.min.js')}}"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  <script src="//cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
 
 
   <!--main/custom js-->
@@ -171,6 +174,53 @@
                     }
                 })
             })
+
+            $('body').on('click', '.cancel-order', function(event){
+                event.preventDefault();
+
+                let deleteUrl = $(this).attr('href');
+
+                Swal.fire({
+                    title: 'Bạn có chắc muốn hủy đơn hàng này?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'Hủy',
+                    confirmButtonText: 'Đồng ý'
+                    }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        $.ajax({
+                            type: 'POST',
+                            url: deleteUrl,
+
+                            success: function(data){
+
+                                if(data.status == 'success'){
+                                    Swal.fire(
+                                        'Hủy đơn hàng thành công!',
+                                        data.message,
+                                        'success'
+                                    )
+                                    window.location.reload();
+                                }else if (data.status == 'error'){
+                                    Swal.fire(
+                                        'Không thể hủy',
+                                        data.message,
+                                        'error'
+                                    )
+                                }
+                            },
+                            error: function(xhr, status, error){
+                                console.log(error);
+                            }
+                        })
+                    }
+                })
+            })
+
+
 
         })
     </script>

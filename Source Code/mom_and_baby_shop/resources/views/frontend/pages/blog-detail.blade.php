@@ -11,8 +11,8 @@
                     <div class="col-12">
                         <h4>Bài viết chi tiết</h4>
                         <ul>
-                            <li><a href="#">Bài viết</a></li>
-                            <li><a href="#">Bài viết chi tiết</a></li>
+                            <li><a href="{{route('home')}}">Trang chủ</a></li>
+                            <li><a href="javascript:;">Bài viết chi tiết</a></li>
                         </ul>
                     </div>
                 </div>

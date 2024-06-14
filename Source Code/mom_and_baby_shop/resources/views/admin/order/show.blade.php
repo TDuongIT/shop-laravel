@@ -128,7 +128,7 @@
                           </div>
                         <hr class="mt-2 mb-2">
                         <div class="invoice-detail-item">
-                          <div class="invoice-detail-name">Tổng đơn hàng</div>
+                          <div class="invoice-detail-name">Tổng tiền đơn hàng</div>
                           <div class="invoice-detail-value invoice-detail-value-lg"> {{number_format($order->amount, 0, ',', '.')}} VNĐ</div>
                         </div>
                       </div>

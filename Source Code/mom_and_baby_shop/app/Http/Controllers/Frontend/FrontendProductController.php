@@ -16,70 +16,43 @@ class FrontendProductController extends Controller
 {
     public function productsIndex(Request $request)
     {
-        $selectedFilter = null; // Variable to store the selected filter entity
+        // $selectedFilter = null; // Variable to store the selected filter entity?
+        
 
         if ($request->has('category')) {
-            $selectedFilter = Category::where('id', $request->category)->firstOrFail();
+            $category = Category::where('id', $request->category)->firstOrFail();
             $products = Product::withAvg('reviews', 'rating')->withCount('reviews')->with(['category', 'productImageGalleries'])
                 ->where([
-                    'category_id' => $selectedFilter->id,
+                    'category_id' => $category->id,
                     'status' => 1,
                 ])
-                ->when($request->has('range'), function ($query) use ($request) {
-                    $price = explode(';', $request->range);
-                    $from = $price[0];
-                    $to = $price[1];
-
-                    return $query->where('price', '>=', $from)->where('price', '<=', $to);
-                })
                 ->paginate(12);
         } elseif ($request->has('subcategory')) {
-            $selectedFilter = SubCategory::where('id', $request->subcategory)->firstOrFail();
+            $category = SubCategory::where('id', $request->subcategory)->firstOrFail();
             $products = Product::withAvg('reviews', 'rating')->withCount('reviews')
             ->with(['category', 'productImageGalleries'])
                 ->where([
-                    'sub_category_id' => $selectedFilter->id,
+                    'sub_category_id' => $category->id,
                     'status' => 1,
                 ])
-                ->when($request->has('range'), function ($query) use ($request) {
-                    $price = explode(';', $request->range);
-                    $from = $price[0];
-                    $to = $price[1];
-
-                    return $query->where('price', '>=', $from)->where('price', '<=', $to);
-                })
                 ->paginate(12);
         } elseif ($request->has('childcategory')) {
-            $selectedFilter = ChildCategory::where('id', $request->childcategory)->firstOrFail();
+            $category = ChildCategory::where('id', $request->childcategory)->firstOrFail();
             $products = Product::withAvg('reviews', 'rating')->withCount('reviews')
             ->with(['category', 'productImageGalleries'])
                 ->where([
-                    'child_category_id' => $selectedFilter->id,
+                    'child_category_id' => $category->id,
                     'status' => 1,
                 ])
-                ->when($request->has('range'), function ($query) use ($request) {
-                    $price = explode(';', $request->range);
-                    $from = $price[0];
-                    $to = $price[1];
-
-                    return $query->where('price', '>=', $from)->where('price', '<=', $to);
-                })
                 ->paginate(12);
         } elseif ($request->has('brand')) {
-            $selectedFilter = Brand::where('id', $request->brand)->firstOrFail();
+            $brand = Brand::where('id', $request->brand)->firstOrFail();
             $products = Product::withAvg('reviews', 'rating')->withCount('reviews')
             ->with(['category', 'productImageGalleries'])
                 ->where([
-                    'brand_id' => $selectedFilter->id,
+                    'brand_id' => $brand->id,
                     'status' => 1,
                 ])
-                ->when($request->has('range'), function ($query) use ($request) {
-                    $price = explode(';', $request->range);
-                    $from = $price[0];
-                    $to = $price[1];
-
-                    return $query->where('price', '>=', $from)->where('price', '<=', $to);
-                })
                 ->paginate(12);
         } elseif ($request->has('search')) {
             $products = Product::withAvg('reviews', 'rating')->withCount('reviews')
@@ -88,9 +61,9 @@ class FrontendProductController extends Controller
                 ->where(function ($query) use ($request) {
                     $query
                         ->where('name', 'like', '%' . $request->search . '%')
-                        ->orWhere('long_description', 'like', '%' . $request->search . '%')
+                        ->orWhere('long_desc', 'like', '%' . $request->search . '%')
                         ->orWhereHas('category', function ($query) use ($request) {
-                            $query->where('name', 'like', '%' . $request->search . '%')->orWhere('long_description', 'like', '%' . $request->search . '%');
+                            $query->where('name', 'like', '%' . $request->search . '%')->orWhere('long_desc', 'like', '%' . $request->search . '%');
                         });
                 })
                 ->paginate(12);
@@ -105,7 +78,7 @@ class FrontendProductController extends Controller
         $categories = Category::where(['status' => 1])->get();
         $brands = Brand::where(['status' => 1])->get();
 
-        return view('frontend.pages.product', compact('products', 'categories', 'brands', 'selectedFilter'));
+        return view('frontend.pages.product', compact('products', 'categories', 'brands'));
     }
 
     public function showProduct(string $id)

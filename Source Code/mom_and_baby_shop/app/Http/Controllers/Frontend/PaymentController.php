@@ -73,14 +73,14 @@ class PaymentController extends Controller
 
     public function payWithVnPay(Request $request)
     {
-        $vnp_TmnCode = "XQD7HETC"; // Mã website tại VNPAY 
-        $vnp_HashSecret = "986GSPEQ0VW3ZU76TOVRVQ3XG5E48IOL"; // Chuỗi bí mật
+        $vnp_TmnCode = "XQD7HETC"; 
+        $vnp_HashSecret = "986GSPEQ0VW3ZU76TOVRVQ3XG5E48IOL"; 
         $vnp_Url = "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html";
-        $vnp_Returnurl = route('user.vnpay-payment.success'); // URL trả về sau khi thanh toán
-        $vnp_TxnRef = time(); // Mã đơn hàng
+        $vnp_Returnurl = route('user.vnpay-payment.success'); 
+        $vnp_TxnRef = time(); 
         $vnp_OrderInfo = "Thanh toán hóa đơn";
         $vnp_OrderType = "billpayment";
-        $vnp_Amount = getFinalPayableAmount() * 100; // Số tiền cần thanh toán
+        $vnp_Amount = getFinalPayableAmount() * 100; 
         $vnp_Locale = "vn";
         $vnp_BankCode = "";
         $vnp_IpAddr = request()->ip();

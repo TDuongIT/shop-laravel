@@ -15,8 +15,8 @@
             </div>
             <div class="col-xl-5 col-md-6 col-lg-4 d-none d-lg-block">
                 <div class="wsus__search">
-                    <form>
-                        <input type="text" placeholder="Search...">
+                    <form action="{{route('products.index')}}">
+                        <input type="text" placeholder="Tìm..." name="search" value="{{request()->search}}">
                         <button type="submit"><i class="far fa-search"></i></button>
                     </form>
                 </div>
@@ -28,13 +28,11 @@
                             <i class="fas fa-user-headset"></i>
                         </div>
                         <div class="wsus__call_text">
-                            <p>example@gmail.com</p>
-                            <p>+569875544220</p>
+                            <p>2051063616@e.tlu.vn</p>
+                            <p>+84866617623</p>
                         </div>
                     </div>
                     <ul class="wsus__icon_area">
-                        <li><a href="wishlist.html"><i class="fal fa-heart"></i><span>05</span></a></li>
-                        <li><a href="compare.html"><i class="fal fa-random"></i><span>03</span></a></li>
                         <li><a class="wsus__cart_icon" href="#"><i
                                     class="fal fa-shopping-bag"></i><span id="cart-count">{{Cart::content()->count()}}</span></a></li>
                     </ul>

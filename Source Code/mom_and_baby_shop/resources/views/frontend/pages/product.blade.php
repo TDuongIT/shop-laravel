@@ -11,8 +11,8 @@
                     <div class="col-12">
                         <h4>Danh sách sản phẩm</h4>
                         <ul>
-                            <li><a href="#">Trang chủ</a></li>
-                            <li><a href="#">Danh sách sản phẩm</a></li>
+                            <li><a href="{{route('home')}}">Trang chủ</a></li>
+                            <li><a href="javascript:;">Danh sách sản phẩm</a></li>
                         </ul>
                     </div>
                 </div>
@@ -66,7 +66,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="accordion-item">
+                            {{-- <div class="accordion-item">
                                 <h2 class="accordion-header" id="headingTwo">
                                     <button class="accordion-button" type="button" data-bs-toggle="collapse"
                                         data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
@@ -89,7 +89,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
 
                             <div class="accordion-item">
                                 <h2 class="accordion-header" id="headingThree3">
@@ -122,7 +122,7 @@
                                     <div class="nav nav-pills" id="v-pills-tab" role="tablist"
                                         aria-orientation="vertical">
                                     </div>
-                                    {{$selectedFilter->name}}
+                                    {{-- {{$selectedFilter->name}} --}}
                                 </div>
                             </div>
                         </div>

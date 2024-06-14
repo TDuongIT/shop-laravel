@@ -1425,7 +1425,7 @@ PRODUCT MODAL VIEW END
     font-size: 0;
     width: 30px;
     height: 8px;
-    background: #76c3ff;
+    background: #d3e6b0;
     border-radius: 50px;
     margin: 0 5px;
     outline: 0;
@@ -1433,7 +1433,7 @@ PRODUCT MODAL VIEW END
 }
 
 #wsus__banner .slick-dots li.slick-active button {
-    background: #0086ee;
+    background: #79b015;
 }
 
 /*======================
@@ -2880,7 +2880,7 @@ BREADCRUMB START
 
 #wsus__breadcrumb ul li:last-child a {
     margin: 0;
-    color: #54b3fd;
+    color: #79b015;
 }
 
 #wsus__breadcrumb ul li:last-child a::after {
@@ -3122,7 +3122,7 @@ PPRODUCT PAGE START
 }
 
 .form-check label:hover {
-    color: #54b3fd;
+    color: #79b015;
 }
 
 .form-check-input:focus {
@@ -3888,7 +3888,7 @@ PRODUCT DETAILS START
     display: block;
     width: 40px;
     height: 40px;
-    background: rgb(0, 136, 204);
+    background: #79b015;
     text-align: center;
     line-height: 40px;
     border-radius: 3px;
@@ -4920,7 +4920,7 @@ INVOICE PAGE SATAR
 .wsus__invoice_footer p span {
     text-transform: capitalize;
     font-size: 16px;
-    width: 150px;
+    width: 84%;
     display: inline-block;
     color: #5d5d5d;
 }
@@ -6645,7 +6645,7 @@ WISHLIST PAGE START
     align-items: center;
     justify-content: end;
     padding: 5px 20px;
-    background: #0b2c3d;
+    background: #79b015;
 }
 
 .wsusd__dashboard_user {
@@ -6674,7 +6674,7 @@ WISHLIST PAGE START
 .dashboard_sidebar {
     width: 15%;
     height: 100vh;
-    background: #0b2c3d;
+    background: #79b015;
     position: fixed;
     top: 0;
     left: 0;
@@ -7232,7 +7232,7 @@ WISHLIST PAGE START
     text-transform: capitalize;
     font-size: 20px;
     font-weight: 500;
-    background: #def0ff;
+    background: #ecf8d8;
     padding: 15px 20px;
     display: flex;
     justify-content: space-between;
@@ -7286,7 +7286,7 @@ WISHLIST PAGE START
     color: #fff;
     padding: 5px;
     width: 100%;
-    background: #08c;
+    background: #79b015;
 }
 
 .wsus__address_btn a i {
@@ -8500,7 +8500,7 @@ header .dropdown-menu a:hover {
 }
 
 header .wsus__search button:hover {
-    background: #08c !important;
+    background: #79b015 !important;
     color: #fff !important;
 }
 
@@ -8866,7 +8866,7 @@ header .wsus__call_text a:hover {
     height: 50px;
     border-radius: 50%;
     line-height: 50px;
-    background: #08c;
+    background: #79b015;
     position: absolute;
     top: -25px;
     left: 50%;
@@ -9485,4 +9485,10 @@ a:not([href]):not([class]):hover {
 }
 .card .fa-star {
     color: #ff9933;
+}
+
+.select_number span.spinner .sub:hover,
+.select_number span.spinner .add:hover {
+    background: #79b015 !important;
+    border: #79b015 !important;
 }

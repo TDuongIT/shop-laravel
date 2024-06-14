@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\DataTables\BrandDataTable;
 use App\Traits\ImageUploadTrait;
 use App\Models\Brand;
+use App\Models\Product;
 
 class BrandController extends Controller
 {
@@ -102,6 +103,11 @@ class BrandController extends Controller
     public function destroy(string $id)
     {
         $brand = Brand::findOrFail($id);
+        $productBrand = Product::where('brand_id', $brand->id)->count();
+        if($productBrand > 0){
+            return response(['status' => 'error', 'message' => 'Vui lòng xóa sản phẩm của thương hiệu này này trước khi xóa thương hiệu!']);
+        }
+
         $this->deleteImage($brand->logo);
         $brand->delete();
 

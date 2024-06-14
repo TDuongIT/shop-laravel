@@ -25,7 +25,7 @@
                                     </ul>
                                     <div class="wsus__address_btn">
                                       <a href="{{route('user.address.edit', $address->id)}}" class="edit"><i class="fal fa-edit"></i> Sửa</a>
-                                      <a href="{{route('user.address.destroy', $address->id)}}" class="del delete-item"><i class="fal fa-trash-alt"></i> Xôa</a>
+                                      <a href="{{route('user.address.destroy', $address->id)}}" class="del delete-item"><i class="fal fa-trash-alt"></i> Xóa</a>
                                     </div>
                                   </div>
                                 </div>
