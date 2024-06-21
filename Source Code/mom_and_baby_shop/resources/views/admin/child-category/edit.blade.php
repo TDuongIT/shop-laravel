@@ -20,18 +20,18 @@
                         @csrf
                         @method('PUT')
                         <div class="form-group">
-                          <label for="inputState">Category</label>
+                          <label for="inputState">Danh mục chính</label>
                           <select id="inputState" class="form-control main-category" name="category">
-                            <option value="">Select</option>
+                            <option value="">Chọn</option>
                             @foreach ($categories as $category)
                               <option {{$category->id == $childCategory->category_id ? 'selected' : ''}} value="{{$category->id}}">{{$category->name}}</option>
                             @endforeach
                           </select>
                         </div>
                         <div class="form-group">
-                          <label for="inputState">Sub Category</label>
+                          <label for="inputState">Danh mục phụ</label>
                           <select id="inputState" class="form-control sub-category" name="sub_category">
-                            <option value="">Select</option>
+                            <option value="">Chọn</option>
                             @foreach ($subCategories as $subCategory)
                             <option {{$subCategory->id == $childCategory->sub_category_id ? 'selected' : ''}} value="{{$subCategory->id}}">{{$subCategory->name}}</option>
                             @endforeach

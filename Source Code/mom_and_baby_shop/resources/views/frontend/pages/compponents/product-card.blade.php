@@ -4,7 +4,7 @@
             <span class="wsus__new">{{ productType($product->product_type) }}</span>
         @endif
         @if (checkDiscount($product))
-            <span class="wsus__minus">-{{ calculateDiscountPercent($product->offer_price, $product->price) }}%</span>
+            <span class="wsus__minus">-{{ calculateDiscountPercent($product->price, $product->offer_price) }}%</span>
         @endif
         <a class="wsus__pro_link" href="{{ route('product-detail', $product->id) }}">
             <img src="{{ asset($product->main_image) }}" alt="product" class="img-fluid w-100 img_1" />
@@ -39,10 +39,10 @@
             </p>
             <a class="wsus__pro_name text-truncate" href="{{ route('product-detail', $product->id) }}">{{ $product->name }}</a>
             @if (checkDiscount($product))
-                <p class="wsus__price">{{ number_format($product->price, 0, ',', '.') }}VNĐ
-                    <del>{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ</del></p>
+                <p class="wsus__price">{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ
+                    <del>{{ number_format($product->price, 0, ',', '.') }}VNĐ</del></p>
             @else
-                <p class="wsus__price">{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ</p>
+                <p class="wsus__price">{{ number_format($product->price, 0, ',', '.') }}VNĐ</p>
             @endif
             <form class="shopping-cart-form">
                 <input type="hidden" name="product_id" value="{{$product->id}}">

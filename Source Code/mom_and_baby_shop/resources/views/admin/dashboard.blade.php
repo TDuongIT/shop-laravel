@@ -2,7 +2,7 @@
 
 @section('content')
     <section class="section">
-        <div class="section-header">
+        {{-- <div class="section-header">
         <h1>Dashboard</h1>
         </div>
         <div class="row">
@@ -66,6 +66,6 @@
             </div>
             </div>
         </div>                  
-        </div>
+        </div> --}}
     </section>
 @endsection

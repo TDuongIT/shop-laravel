@@ -210,9 +210,9 @@
                                 <p class="wsus__stock_area"><span class="in_stock">Hết Hàng</span> ({{$product->quantity}} sản phẩm)</p>
                             @endif
                             @if (checkDiscount($product))
-                                <h4>{{ number_format($product->price, 0, ',', '.') }}VNĐ <del>{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ</del></h4>
+                                <h4>{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ <del>{{ number_format($product->price,0, ',', '.') }}VNĐ</del></h4>
                             @else
-                                <h4>{{ number_format($product->offer_price, 0, ',', '.') }}VNĐ</h4>   
+                                <h4>{{ number_format($product->price, 0, ',', '.') }}VNĐ</h4>   
                             @endif
                             <p class="review">
                                 @php

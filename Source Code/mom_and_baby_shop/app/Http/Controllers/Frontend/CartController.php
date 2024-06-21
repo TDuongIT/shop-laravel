@@ -22,9 +22,9 @@ class CartController extends Controller
         $productPrice = 0;
 
         if(checkDiscount($product)){
-            $productPrice = $product->price;
-        }else {
             $productPrice = $product->offer_price;
+        }else {
+            $productPrice = $product->price;
         }
         $cartData = [];
         $cartData['id'] = $product->id;

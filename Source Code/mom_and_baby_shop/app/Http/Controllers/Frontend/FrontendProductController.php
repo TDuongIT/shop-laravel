@@ -16,9 +16,6 @@ class FrontendProductController extends Controller
 {
     public function productsIndex(Request $request)
     {
-        // $selectedFilter = null; // Variable to store the selected filter entity?
-        
-
         if ($request->has('category')) {
             $category = Category::where('id', $request->category)->firstOrFail();
             $products = Product::withAvg('reviews', 'rating')->withCount('reviews')->with(['category', 'productImageGalleries'])
