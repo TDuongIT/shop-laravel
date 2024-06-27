@@ -37,6 +37,11 @@ class SubCategoryController extends Controller
             'category' => ['required'],
             'name' => ['required', 'max:200', 'unique:sub_categories,name'],
             'status' => ['required']
+        ], [
+            'category.required' => 'Vui lòng chọn danh mục chính.',
+            'name.required' => 'Vui lòng nhập tên danh mục phụ.',
+            'name.max' => 'Tên danh mục phụ không được vượt quá 200 ký tự.',
+            'name.unique' => 'Danh mục phụ đã tồn tại.',
         ]);
 
         $subcategory = new SubCategory();
@@ -73,8 +78,13 @@ class SubCategoryController extends Controller
     {
         $request->validate([
             'category' => ['required'],
-            'name' => ['required', 'max:200', 'unique:sub_categories,name,'.$id],
+            'name' => ['required', 'max:200', 'unique:sub_categories,name'],
             'status' => ['required']
+        ], [
+            'category.required' => 'Vui lòng chọn danh mục chính.',
+            'name.required' => 'Vui lòng nhập tên danh mục phụ.',
+            'name.max' => 'Tên danh mục phụ không được vượt quá 200 ký tự.',
+            'name.unique' => 'Danh mục phụ đã tồn tại.',
         ]);
 
         $subCategory = SubCategory::findOrFail($id);

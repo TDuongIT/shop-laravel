@@ -34,12 +34,30 @@ class CouponController extends Controller
             'code' => ['required', 'max:200'],
             'quantity' => ['required', 'integer'],
             'max_use' => ['required', 'integer'],
-            'start_date' => ['required'],
-            'end_date' => ['required'],
+            'start_date' => ['required', 'date', 'before_or_equal:end_date'],
+            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
             'discount_type' => ['required', 'max:200'],
             'discount' => ['required', 'integer'],
             'status' => ['required', 'integer']
-
+        ], [
+            'name.required' => 'Vui lòng nhập tên mã giảm giá.',
+            'name.max' => 'Tên mã giảm giá không được vượt quá 200 ký tự.',
+            'code.required' => 'Vui lòng nhập mã giảm giá.',
+            'code.max' => 'Mã giảm giá không được vượt quá 200 ký tự.',
+            'quantity.required' => 'Vui lòng nhập số lượng mã giảm giá.',
+            'quantity.integer' => 'Số lượng mã giảm giá phải là một số nguyên.',
+            'max_use.required' => 'Vui lòng nhập số lần sử dụng tối đa.',
+            'max_use.integer' => 'Số lần sử dụng tối đa phải là một số nguyên.',
+            'start_date.required' => 'Vui lòng chọn ngày bắt đầu hiệu lực.',
+            'start_date.date' => 'Ngày bắt đầu phải là một ngày hợp lệ.',
+            'start_date.before_or_equal' => 'Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.',
+            'end_date.required' => 'Vui lòng nhập ngày kết thúc hiệu lực.',
+            'end_date.date' => 'Ngày kết thúc phải là một ngày hợp lệ.',
+            'end_date.after_or_equal' => 'Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.',
+            'discount_type.required' => 'Vui lòng chọn loại giảm giá.',
+            'discount_type.max' => 'Loại giảm giá không được vượt quá 200 ký tự.',
+            'discount.required' => 'Vui lòng nhập giá trị giảm giá.',
+            'discount.integer' => 'Giá trị giảm giá phải là một số nguyên.',
         ]);
 
         $coupon = new Coupon();
@@ -87,12 +105,30 @@ class CouponController extends Controller
             'code' => ['required', 'max:200'],
             'quantity' => ['required', 'integer'],
             'max_use' => ['required', 'integer'],
-            'start_date' => ['required'],
-            'end_date' => ['required'],
+            'start_date' => ['required', 'date', 'before_or_equal:end_date'],
+            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
             'discount_type' => ['required', 'max:200'],
             'discount' => ['required', 'integer'],
             'status' => ['required', 'integer']
-
+        ], [
+            'name.required' => 'Vui lòng nhập tên mã giảm giá.',
+            'name.max' => 'Tên mã giảm giá không được vượt quá 200 ký tự.',
+            'code.required' => 'Vui lòng nhập mã giảm giá.',
+            'code.max' => 'Mã giảm giá không được vượt quá 200 ký tự.',
+            'quantity.required' => 'Vui lòng nhập số lượng mã giảm giá.',
+            'quantity.integer' => 'Số lượng mã giảm giá phải là một số nguyên.',
+            'max_use.required' => 'Vui lòng nhập số lần sử dụng tối đa.',
+            'max_use.integer' => 'Số lần sử dụng tối đa phải là một số nguyên.',
+            'start_date.required' => 'Vui lòng chọn ngày bắt đầu hiệu lực.',
+            'start_date.date' => 'Ngày bắt đầu phải là một ngày hợp lệ.',
+            'start_date.before_or_equal' => 'Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.',
+            'end_date.required' => 'Vui lòng nhập ngày kết thúc hiệu lực.',
+            'end_date.date' => 'Ngày kết thúc phải là một ngày hợp lệ.',
+            'end_date.after_or_equal' => 'Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.',
+            'discount_type.required' => 'Vui lòng chọn loại giảm giá.',
+            'discount_type.max' => 'Loại giảm giá không được vượt quá 200 ký tự.',
+            'discount.required' => 'Vui lòng nhập giá trị giảm giá.',
+            'discount.integer' => 'Giá trị giảm giá phải là một số nguyên.',
         ]);
 
         $coupon = Coupon::findOrFail($id);

@@ -39,6 +39,18 @@ class SliderController extends Controller
             'btn_url' => ['url'],
             'serial' => ['required', 'integer'],
             'status' => ['required']
+        ], [
+            'banner.required' => 'Vui lòng chọn banner.',
+            'banner.image' => 'Banner phải là một hình ảnh.',
+            'banner.max' => 'Banner không được vượt quá 2000 KB.',
+            'type.string' => 'Vui lòng nhập đúng định dạng cho loại sản phẩm.',
+            'type.max' => 'Loại sản phẩm không được vượt quá 200 ký tự.',
+            'title.required' => 'Vui lòng nhập tiêu đề.',
+            'title.max' => 'Tiêu đề không được vượt quá 200 ký tự.',
+            'starting_price.max' => 'Giá khởi điểm không được vượt quá 200 ký tự.',
+            'btn_url.url' => 'URL phải là một đường dẫn hợp lệ.',
+            'serial.required' => 'Vui lòng nhập thứ tự hiển thị.',
+            'serial.integer' => 'Số thứ tự phải là một số nguyên.',
         ]);
         $slider = new Slider();
 
@@ -79,13 +91,24 @@ class SliderController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'banner' => ['nullable', 'image', 'max:2000'],
+            'banner' => ['required', 'image', 'max:2000'],
             'type' => ['string', 'max:200'],
             'title' => ['required', 'max:200'],
             'starting_price' => ['max:200'],
             'btn_url' => ['url'],
             'serial' => ['required', 'integer'],
             'status' => ['required']
+        ], [
+            'banner.image' => 'Banner phải là một hình ảnh.',
+            'banner.max' => 'Banner không được vượt quá 2000 KB.',
+            'type.string' => 'Vui lòng nhập đúng định dạng cho loại sản phẩm.',
+            'type.max' => 'Loại sản phẩm không được vượt quá 200 ký tự.',
+            'title.required' => 'Vui lòng nhập tiêu đề.',
+            'title.max' => 'Tiêu đề không được vượt quá 200 ký tự.',
+            'starting_price.max' => 'Giá khởi điểm không được vượt quá 200 ký tự.',
+            'btn_url.url' => 'URL phải là một đường dẫn hợp lệ.',
+            'serial.required' => 'Vui lòng nhập thứ tự hiển thị.',
+            'serial.integer' => 'Số thứ tự phải là một số nguyên.',
         ]);
         $slider = Slider::findOrFail($id);
 

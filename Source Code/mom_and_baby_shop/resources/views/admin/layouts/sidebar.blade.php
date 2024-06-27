@@ -7,9 +7,8 @@
             <a href="index.html"></a>
         </div>
         <ul class="sidebar-menu">
-            <li class="menu-header">Dashboard</li>
             <li class="dropdown">
-                <a href="{{route('admin.dashboard')}}" class="nav-link "><i class="fas fa-fire"></i><span>Dashboard</span></a>
+                <a href="{{route('admin.dashboard')}}" class="nav-link "><i class="fas fa-fire"></i><span>Trang chủ</span></a>
 
             </li>
             <li class="menu-header"></li>
@@ -27,7 +26,7 @@
                 'admin.sub-category.*',
                 'admin.child-category.*'
             ])}}">
-                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
+                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-list"></i>
                     <span>Quản lý danh mục</span></a>
                 <ul class="dropdown-menu">
                     <li class="{{setActive(['admin.category.*'])}}"><a class="nav-link" href="{{route('admin.category.index')}}">Danh mục</a></li>
@@ -41,7 +40,7 @@
                 'admin.brand.*',
                 'admin.products.*',
             ])}}">
-                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
+                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-box"></i>
                     <span>Quản lý sản phẩm</span></a>
                 <ul class="dropdown-menu">
                     <li class="{{setActive(['admin.brand.*'])}}"><a class="nav-link" href="{{route('admin.brand.index')}}">Thương hiệu</a></li>
@@ -62,7 +61,7 @@
                 // 'admin.canceled-orders',
             ]) }}">
 
-            <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-cart-plus"></i>
+            <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-file-invoice"></i>
                 <span>Quản lý đơn hàng</span></a>
             <ul class="dropdown-menu">
                 <li class="{{ setActive(['admin.order.*']) }}"><a class="nav-link"
@@ -96,7 +95,7 @@
                 'admin.shipping-rule.*',
                 'admin.slider.*'
             ])}}">
-                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
+                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-store"></i>
                     <span>Quản lý thương mại</span></a>
                 <ul class="dropdown-menu">
                     <li class="{{setActive(['admin.flash-sale.index'])}}"><a class="nav-link" href="{{route('admin.flash-sale.index')}}">Sản phẩm giảm giá</a></li>
@@ -112,7 +111,7 @@
                 'admin.reviews.*',
                 'admin.blog-comments.index'
             ])}}">
-                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-columns"></i>
+                <a href="#" class="nav-link has-dropdown" data-toggle="dropdown"><i class="fas fa-star"></i>
                     <span>Quản lý đánh giá</span></a>
                 <ul class="dropdown-menu">
                     <li class="{{setActive(['admin.reviews.*'])}}"><a class="nav-link" href="{{route('admin.reviews.index')}}">Đánh giá sản phẩm</a></li>
@@ -133,9 +132,8 @@
             </li>
 
             <li><a class="nav-link {{ setActive(['admin.revenue.index']) }}"
-                href="{{ route('admin.revenue.index') }}"><i class="fas fa-user"></i>
+                href="{{ route('admin.revenue.index') }}"><i class="fas fa-signal"></i>
                 <span>Thống kê</span></a></li>
-
             <li
                 class="dropdown {{ setActive([
                     'admin.customer.index',

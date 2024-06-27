@@ -70,14 +70,18 @@
                                 @endforeach
                             </select>
                         </div>
+                        <div class="form-group">
+                            <label>Giá nhập</label>
+                            <input type="text" class="form-control" name="import_price" value="{{old('improt_price')}}" >
+                        </div>
 
                         <div class="form-group">
-                            <label>Giá</label>
+                            <label>Giá bán</label>
                             <input type="text" class="form-control" name="price" value="{{old('price')}}" >
                         </div>
 
                         <div class="form-group">
-                            <label>Giá ban đầu</label>
+                            <label>Giá khuyến mại</label>
                             <input type="text" class="form-control" name="offer_price" value="{{old('offer_price')}}">
                         </div>
 

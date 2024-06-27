@@ -20,9 +20,12 @@ class FlashSaleController extends Controller
 
     public function update(Request $request)
     {
-       $request->validate([
-        'end_date' => ['required']
-       ]);
+        $request->validate([
+            'end_date' => ['required', 'after_or_equal:today'],
+        ],[
+            'end_date.required' => 'Vui lòng chọn ngày kết thúc khuyến mãi.',
+            'end_date.after_or_equal' => 'Ngày kết thúc phải bằng hoặc sau ngày hôm nay.',
+        ]);
 
        FlashSale::updateOrCreate(
             ['id' => 1],
@@ -42,7 +45,9 @@ class FlashSaleController extends Controller
             'show_at_home' => ['required'],
             'status' => ['required'],
         ],[
-            'product.unique' => 'Sản phẩm đã được giảm giá!'
+            'product.unique' => 'Sản phẩm đã được giảm giá!',
+            'show_at_home.required' => 'Vui lòng chọn trạng thái hiển thị.',
+            'status.required' => 'Vui lòng chọn trạng thái.',
         ]);
 
 

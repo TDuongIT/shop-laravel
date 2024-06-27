@@ -2845,7 +2845,7 @@ SCROLL BUTTON  END
 BREADCRUMB START
 ========================*/
 #wsus__breadcrumb {
-    background: url(../images/breadcrumb_bg.jpg);
+    background: url(../images/bg1.webp);
     background-size: cover !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
@@ -4384,7 +4384,7 @@ CART VIEW PAGE START
 }
 
 .wsus__cart_list table tr th {
-    background: #def0ff;
+    background: #e4f2cb;
     border: none;
     color: #353535;
     text-align: center;
@@ -7547,7 +7547,7 @@ PAYMENT PAGE  START
 .wsus__pay_info_area .nav-pills .nav-link {
     margin-bottom: 10px;
     padding: 15px 0px;
-    background: #08c;
+    background: #bfe47b;
     border-radius: 30px;
 }
 
@@ -7564,7 +7564,7 @@ PAYMENT PAGE  START
 
 .wsus__pay_info_area .nav-pills .nav-link.active,
 .wsus__pay_info_area .nav-pills .nav-link:hover {
-    background: rgb(2, 82, 122);
+    background: #79b015;
 }
 
 .wsus__pay_info_area .tab-pane {
@@ -9491,4 +9491,11 @@ a:not([href]):not([class]):hover {
 .select_number span.spinner .add:hover {
     background: #79b015 !important;
     border: #79b015 !important;
+}
+
+.btn-success {
+    background-color: #79b015;
+}
+.btn-success:hover {
+    background-color: #60733f;
 }

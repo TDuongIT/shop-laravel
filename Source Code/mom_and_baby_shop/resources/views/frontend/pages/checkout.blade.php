@@ -34,7 +34,7 @@
                 <div class="col-xl-8 col-lg-7">
                     <div class="wsus__check_form">
                         <div class="d-flex">
-                            <h5>Chi tiết vận chuyển </h5>
+                            <h5>Địa chỉ nhận hàng </h5>
                             <a href="javascript:;" style="margin-left:auto;" class="common_btn" data-bs-toggle="modal"
                                 data-bs-target="#exampleModal">Thêm địa chỉ mới</a>
                         </div>
@@ -107,7 +107,7 @@
                                 <input class="form-check-input agree_term" type="checkbox" value=""
                                     id="flexCheckChecked3" checked>
                                 <label class="form-check-label" for="flexCheckChecked3">
-                                    I have read and agree to the website <a href="#">terms and conditions *</a>
+                                    Tôi đã đọc và đồng ý với <a href="#">điều khoản và dịch vụ *</a>
                                 </label>
                             </div>
                         </div>

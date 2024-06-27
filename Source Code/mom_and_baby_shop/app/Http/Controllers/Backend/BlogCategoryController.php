@@ -32,9 +32,11 @@ class BlogCategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => ['required', 'max:200', 'unique:blog_categories']
+            'name' => ['required', 'max:200', 'unique:blog_categories'],
         ],[
-            'name.unique' => 'Category already exist!'
+            'name.required' => 'Vui lòng nhập tên danh mục bài viết.',
+            'name.max' => 'Tên danh mục không được vượt quá 200 ký tự.',
+            'name.unique' => 'Danh mục bài viết đã tồn tại!',
         ]);
 
         $category = new BlogCategory();
@@ -63,9 +65,11 @@ class BlogCategoryController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'name' => ['required', 'max:200', 'unique:blog_categories,name,'.$id]
+            'name' => ['required', 'max:200', 'unique:blog_categories,name,'.$id],
         ],[
-            'name.unique' => 'Category already exist!'
+            'name.required' => 'Vui lòng nhập tên danh mục bài viết.',
+            'name.max' => 'Tên danh mục không được vượt quá 200 ký tự.',
+            'name.unique' => 'Danh mục bài viết đã tồn tại!',
         ]);
 
         $category = BlogCategory::findOrFail($id);

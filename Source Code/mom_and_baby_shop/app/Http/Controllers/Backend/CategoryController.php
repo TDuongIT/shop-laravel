@@ -35,6 +35,10 @@ class CategoryController extends Controller
         $request->validate([
             'name' => ['required', 'max:200', 'unique:categories,name'],
             'status' => ['required']
+        ], [
+            'name.required' => 'Vui lòng nhập tên danh mục.',
+            'name.max' => 'Tên danh mục không được vượt quá 200 ký tự.',
+            'name.unique' => 'Tên danh mục đã tồn tại.',
         ]);
 
         $category = new Category();
@@ -71,6 +75,10 @@ class CategoryController extends Controller
         $request->validate([
             'name' => ['required', 'max:200', 'unique:categories,name,'.$id],
             'status' => ['required']
+        ], [
+            'name.required' => 'Tên danh mục là bắt buộc.',
+            'name.max' => 'Tên danh mục không được vượt quá 200 ký tự.',
+            'name.unique' => 'Tên danh mục đã tồn tại.',
         ]);
 
         $category = Category::findOrFail($id);

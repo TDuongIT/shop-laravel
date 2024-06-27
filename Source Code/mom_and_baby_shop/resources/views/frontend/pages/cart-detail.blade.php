@@ -107,15 +107,15 @@
                         <h6>Đơn hàng</h6>
                         <p>Tổng tiền sản phẩm: <span id="sub_total">{{number_format(getCartTotal(), 0, ',', '.')}} VNĐ</span></p>
                         {{-- <p>Giảm giá: <span id="discount">{{number_format(getCartDiscount(), 0, ',', '.')}} VNĐ</span></p> --}}
-                        <p class="total"><span>Tổng tiền:</span> <span id="cart_total">{{number_format(getMainCartTotal(), 0, ',', '.')}} VNĐ</span></p>
+                        {{-- <p class="total"><span>Tổng tiền:</span> <span id="cart_total">{{number_format(getMainCartTotal(), 0, ',', '.')}} VNĐ</span></p> --}}
 
                         {{-- <form id="coupon_form">
                             <input type="text" placeholder="Mã giảm giá" name="coupon_code" value="{{session()->has('coupon') ? session()->get('coupon')['coupon_code'] : ''}}">
                             <button type="submit" class="common_btn btn">Dùng</button>
                         </form> --}}
                         <a class="common_btn mt-4 w-100 text-center" href="{{route('user.checkout')}}">Thanh toán</a>
-                        <a class="common_btn mt-1 w-100 text-center" href="product_grid_view.html"><i
-                                class="fab fa-shopify"></i> go shop</a>
+                        {{-- <a class="common_btn mt-1 w-100 text-center" href="product_grid_view.html"><i
+                                class="fab fa-shopify"></i> go shop</a> --}}
                     </div>
                 </div>
             </div>
@@ -127,7 +127,7 @@
                 <div class="col-xl-6 col-lg-6">
                     <div class="wsus__single_banner_content">
                         <div class="wsus__single_banner_img">
-                            <img src="images/single_banner_2.jpg" alt="banner" class="img-fluid w-100">
+                            {{-- <img src="images/single_banner_2.jpg" alt="banner" class="img-fluid w-100"> --}}
                         </div>
                         <div class="wsus__single_banner_text">
                             <h6>sell on <span>35% off</span></h6>
@@ -139,7 +139,7 @@
                 <div class="col-xl-6 col-lg-6">
                     <div class="wsus__single_banner_content single_banner_2">
                         <div class="wsus__single_banner_img">
-                            <img src="images/single_banner_3.jpg" alt="banner" class="img-fluid w-100">
+                            {{-- <img src="images/single_banner_3.jpg" alt="banner" class="img-fluid w-100"> --}}
                         </div>
                         <div class="wsus__single_banner_text">
                             <h6>New Collection</h6>

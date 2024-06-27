@@ -45,11 +45,33 @@ class ProductController extends Controller
             'name' => ['required', 'max:200'],
             'category' => ['required'],
             'brand' => ['required'],
-            'price' => ['required'],
-            'quantity' => ['required'],
-            'short_description' => ['required', 'max: 600'],
+            'import_price' => ['required', 'numeric'],
+            'price' => ['required', 'numeric'],
+            'quantity' => ['required', 'integer'],
+            'short_description' => ['required', 'max:600'],
             'long_description' => ['required'],
-            'status' => ['required']
+            'offer_start_date' => ['nullable', 'before_or_equal:offer_end_date'],
+            'offer_end_date' => ['nullable', 'after_or_equal:offer_start_date'],
+            'status' => ['required', 'in:0,1']
+        ], [
+            'image.required' => 'Vui lòng chọn hình ảnh sản phẩm.',
+            'image.image' => 'Hình ảnh phải là một file ảnh.',
+            'image.max' => 'Dung lượng hình ảnh tối đa là 3MB.',
+            'name.required' => 'Vui lòng nhập tên sản phẩm.',
+            'name.max' => 'Tên sản phẩm không được vượt quá 200 ký tự.',
+            'category.required' => 'Vui lòng chọn danh mục sản phẩm.',
+            'brand.required' => 'Vui lòng chọn thương hiệu của sản phẩm.',
+            'import_price.required' => 'Vui lòng nhập giá nhập của sản phẩm.',
+            'import_price.numeric' => 'Vui lòng nhập đúng định dạng giá nhập của sản phẩm.',
+            'price.required' => 'Vui lòng nhập giá bán ra của sản phẩm.',
+            'price.numeric' => 'Vui lòng nhập đúng định dạng giá bán ra của sản phẩm.',
+            'quantity.required' => 'Vui lòng nhập số lượng sản phẩm.',
+            'quantity.integer' => 'Vui lòng nhập đúng định dạng số lượng của sản phẩm.',
+            'short_description.required' => 'Vui lòng viết mô tả sản phẩm.',
+            'short_description.max' => 'Mô tả không được vượt quá 600 ký tự.',
+            'long_description.required' => 'Vui lòng viết mô tả chi tiết sản phẩm.',
+            'offer_start_date.before_or_equal' => 'Ngày bắt đầu ưu đãi phải trước hoặc bằng ngày kết thúc ưu đãi.',
+            'offer_end_date.after_or_equal' => 'Ngày kết thúc ưu đãi phải sau hoặc bằng ngày bắt đầu ưu đãi.',
         ]);
 
         /** Handle the image upload */
@@ -66,6 +88,7 @@ class ProductController extends Controller
         $product->short_desc = $request->short_description;
         $product->long_desc = $request->long_description;
         $product->video_link = $request->video_link;
+        $product->import_price = $request->import_price;
         $product->price = $request->price;
         $product->offer_price = $request->offer_price;
         $product->offer_start_date = $request->offer_start_date;
@@ -110,11 +133,32 @@ class ProductController extends Controller
             'name' => ['required', 'max:200'],
             'category' => ['required'],
             'brand' => ['required'],
-            'price' => ['required'],
-            'quantity' => ['required'],
-            'short_description' => ['required', 'max: 600'],
+            'import_price' => ['required', 'numeric'],
+            'price' => ['required', 'numeric'],
+            'quantity' => ['required', 'integer'],
+            'short_description' => ['required', 'max:600'],
             'long_description' => ['required'],
-            'status' => ['required']
+            'offer_start_date' => ['nullable', 'before_or_equal:offer_end_date'],
+            'offer_end_date' => ['nullable', 'after_or_equal:offer_start_date'],
+            'status' => ['required', 'in:0,1']
+        ], [
+            'image.image' => 'Hình ảnh phải là một file ảnh.',
+            'image.max' => 'Dung lượng hình ảnh tối đa là 3MB.',
+            'name.required' => 'Vui lòng nhập tên sản phẩm.',
+            'name.max' => 'Tên sản phẩm không được vượt quá 200 ký tự.',
+            'category.required' => 'Vui lòng chọn danh mục sản phẩm.',
+            'brand.required' => 'Vui lòng chọn thương hiệu của sản phẩm.',
+            'import_price.required' => 'Vui lòng nhập giá nhập của sản phẩm.',
+            'import_price.numeric' => 'Vui lòng nhập đúng định dạng giá nhập của sản phẩm.',
+            'price.required' => 'Vui lòng nhập giá bán ra của sản phẩm.',
+            'price.numeric' => 'Vui lòng nhập đúng định dạng giá bán ra của sản phẩm.',
+            'quantity.required' => 'Vui lòng nhập số lượng sản phẩm.',
+            'quantity.integer' => 'Vui lòng nhập đúng định dạng số lượng của sản phẩm.',
+            'short_description.required' => 'Vui lòng viết mô tả sản phẩm.',
+            'short_description.max' => 'Mô tả không được vượt quá 600 ký tự.',
+            'long_description.required' => 'Vui lòng viết mô tả chi tiết sản phẩm.',
+            'offer_start_date.before_or_equal' => 'Ngày bắt đầu ưu đãi phải trước hoặc bằng ngày kết thúc ưu đãi.',
+            'offer_end_date.after_or_equal' => 'Ngày kết thúc ưu đãi phải sau hoặc bằng ngày bắt đầu ưu đãi.',
         ]);
 
         $product = Product::findOrFail($id);

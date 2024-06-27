@@ -99,3 +99,6 @@ Route::put('customer/status-change', [CustomerListController::class, 'changeStat
 Route::get('manage-user', [ManageUserController::class, 'index'])->name('manage-user.index');
 Route::post('manage-user', [ManageUserController::class, 'create'])->name('manage-user.create');
 Route::get('revenue', [RevenueController::class, 'index'])->name('revenue.index');
+
+Route::get('revenue-date', [RevenueController::class, 'revenueByDate'])->name('revenue.by-date');
+

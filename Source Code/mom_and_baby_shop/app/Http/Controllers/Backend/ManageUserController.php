@@ -23,6 +23,16 @@ class ManageUserController extends Controller
             'email' => ['required', 'email', 'unique:users,email'],
             'password' => ['required', 'min:8', 'confirmed'],
             'role' => ['required']
+        ],[
+            'name.required' => 'Vui lòng nhập tên người dùng.',
+            'name.max' => 'Tên không được vượt quá 200 ký tự.',
+            'email.required' => 'Vui lòng nhập email.',
+            'email.email' => 'Email không hợp lệ.',
+            'email.unique' => 'Email đã tồn tại.',
+            'password.required' => 'Vui lòng nhập mật khẩu.',
+            'password.min' => 'Mật khẩu phải có ít nhất 8 ký tự.',
+            'password.confirmed' => 'Mật khẩu xác nhận không khớp.',
+            'role.required' => 'Vui lòng nhập quyền người dùng.'
         ]);
 
         $user = new User();

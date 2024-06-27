@@ -49,6 +49,12 @@ class ChildCategoryController extends Controller
             'sub_category' => ['required'],
             'name' => ['required', 'max:200', 'unique:child_categories,name'],
             'status' => ['required']
+        ], [
+            'category.required' => 'Vui lòng chọn danh mục chính.',
+            'sub_category.required' => 'Vui lòng chọn danh mục phụ.',
+            'name.required' => 'Vui lòng nhập tên danh mục con.',
+            'name.max' => 'Tên danh mục con không được vượt quá 200 ký tự.',
+            'name.unique' => 'Danh mục con đã tồn tại.',
         ]);
 
         $childCategory = new ChildCategory();
@@ -92,6 +98,12 @@ class ChildCategoryController extends Controller
             'sub_category' => ['required'],
             'name' => ['required', 'max:200', 'unique:child_categories,name,'.$id],
             'status' => ['required']
+        ], [
+            'category.required' => 'Vui lòng chọn danh mục chính.',
+            'sub_category.required' => 'Vui lòng chọn danh mục phụ.',
+            'name.required' => 'Vui lòng nhập tên danh mục con.',
+            'name.max' => 'Tên danh mục con không được vượt quá 200 ký tự.',
+            'name.unique' => 'TDanh mục con đã tồn tại.',
         ]);
 
         $childCategory = ChildCategory::findOrFail($id);

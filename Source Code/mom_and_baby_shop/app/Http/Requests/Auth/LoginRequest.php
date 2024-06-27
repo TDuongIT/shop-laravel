@@ -31,7 +31,13 @@ class LoginRequest extends FormRequest
             'password' => ['required', 'string'],
         ];
     }
-
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'Vui lòng nhập email!',
+            'password.required' => 'Vui lòng nhập mật khẩu.',
+        ];
+    }
     /**
      * Attempt to authenticate the request's credentials.
      *
@@ -45,7 +51,7 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
+                'email' => 'Tài khoản hoặc mật khẩu không chính xác!',
             ]);
         }
 

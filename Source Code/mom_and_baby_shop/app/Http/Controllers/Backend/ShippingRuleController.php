@@ -36,6 +36,13 @@ class ShippingRuleController extends Controller
             'min_cost' => ['nullable', 'integer'],
             'cost' => ['required', 'integer'],
             'status' => ['required']
+        ], [
+            'name.required' => 'Vui lòng nhập tên loại vận chuyển.',
+            'name.max' => 'Tên không được vượt quá 200 ký tự.',
+            'type.required' => 'Vui lòng chọn loại vận chuyển.',
+            'min_cost.integer' => 'Giá trị đơn hàng tối thiểu phải là số nguyên.',
+            'cost.required' => 'Vui lòng nhập phí vận chuyển.',
+            'cost.integer' => 'Phí vận chuyển phải là một số nguyên.',
         ]);
 
         $shipping = new ShippingRule();
@@ -80,6 +87,13 @@ class ShippingRuleController extends Controller
             'min_cost' => ['nullable', 'integer'],
             'cost' => ['required', 'integer'],
             'status' => ['required']
+        ], [
+            'name.required' => 'Vui lòng nhập tên loại vận chuyển.',
+            'name.max' => 'Tên không được vượt quá 200 ký tự.',
+            'type.required' => 'Vui lòng chọn loại vận chuyển.',
+            'min_cost.integer' => 'Giá trị đơn hàng tối thiểu phải là số nguyên.',
+            'cost.required' => 'Vui lòng nhập phí vận chuyển.',
+            'cost.integer' => 'Phí vận chuyển phải là một số nguyên.',
         ]);
 
         $shipping = ShippingRule::findOrFail($id);

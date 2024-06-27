@@ -34,7 +34,8 @@
                 <div class="row">
                     <div class="col-xl-3 col-lg-3">
                         <div class="wsus__payment_menu" id="sticky_sidebar">
-                            <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist"
+                            <h5>Chọn phương thức thanh toán</h5>
+                            <div class="nav flex-column nav-pills mt-3" id="v-pills-tab" role="tablist"
                                 aria-orientation="vertical">
 
                                 <button class="nav-link common_btn active" id="v-pills-profile-tab" data-bs-toggle="pill"
@@ -72,7 +73,7 @@
                     </div>
                     <div class="col-xl-4 col-lg-4">
                         <div class="wsus__pay_booking_summary" id="sticky_sidebar2">
-                            <h5>Order Summary</h5>
+                            <h5>Đơn hàng</h5>
                             <p>Tổng tiền sản phẩm: <span>{{ number_format(getCartTotal(), 0, ',', '.') }} VNĐ</span></p>
                             <p>Phí vận chuyển(+) : <span>{{ number_format(getShippingFee(), 0, ',', '.') }} VNĐ</span></p>
                             <p>Giảm giá(-): <span>{{ number_format(getCartDiscount(), 0, ',', '.') }} VNĐ</span></p>

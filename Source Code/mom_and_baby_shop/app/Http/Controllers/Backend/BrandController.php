@@ -38,6 +38,12 @@ class BrandController extends Controller
             'name' => ['required', 'max:200'],
             'is_featured' => ['required'],
             'status' => ['required']
+        ], [
+            'logo.image' => 'Logo phải là một hình ảnh.',
+            'logo.required' => 'Vui lòng chọn logo.',
+            'logo.max' => 'Kích thước tối đa của logo là 200KB.',
+            'name.required' => 'Vui lòng nhập tên thuơng hiệu.',
+            'name.max' => 'Tên thương hiệu không được vượt quá 200 ký tự.',
         ]);
 
 
@@ -81,6 +87,11 @@ class BrandController extends Controller
             'name' => ['required', 'max:200'],
             'is_featured' => ['required'],
             'status' => ['required']
+        ],[
+            'logo.image' => 'Logo phải là một hình ảnh.',
+            'logo.max' => 'Kích thước tối đa của logo là 200KB.',
+            'name.required' => 'Vui lòng nhập tên thuơng hiệu.',
+            'name.max' => 'Tên thương hiệu không được vượt quá 200 ký tự.',
         ]);
 
         $brand = Brand::findOrFail($id);

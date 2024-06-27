@@ -41,6 +41,15 @@ class BlogController extends Controller
             'title' => ['required', 'max:200', 'unique:blogs,title'],
             'category' => ['required'],
             'description' => ['required'],
+        ],[
+            'image.required' => 'Vui lòng chọn hình ảnh.',
+            'image.image' => 'Hình ảnh phải là tệp hình ảnh.',
+            'image.max' => 'Hình ảnh không được vượt quá 3000KB.',
+            'title.required' => 'Vui lòng nhập tiêu đề bài viết.',
+            'title.max' => 'Tiêu đề bài viết không được vượt quá 200 ký tự.',
+            'title.unique' => 'Tiêu đề bài viết đã tồn tại.',
+            'category.required' => 'Vui lòng chọn danh mục bài viết.',
+            'description.required' => 'Vui lòng nhập nội dung bài viết.'
         ]);
 
         $imagePath = $this->uploadImage($request, 'image', 'uploads');
@@ -82,6 +91,14 @@ class BlogController extends Controller
             'title' => ['required', 'max:200', 'unique:blogs,title,'.$id],
             'category' => ['required'],
             'description' => ['required'],
+        ],[
+            'image.image' => 'Hình ảnh phải là tệp hình ảnh.',
+            'image.max' => 'Hình ảnh không được vượt quá 3000KB.',
+            'title.required' => 'Vui lòng nhập tiêu đề bài viết.',
+            'title.max' => 'Tiêu đề bài viết không được vượt quá 200 ký tự.',
+            'title.unique' => 'Tiêu đề bài viết đã tồn tại.',
+            'category.required' => 'Vui lòng chọn danh mục bài viết.',
+            'description.required' => 'Vui lòng nhập nội dung bài viết.'
         ]);
 
         $blog = Blog::findOrFail($id);
