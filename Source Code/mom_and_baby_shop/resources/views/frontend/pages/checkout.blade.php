@@ -10,10 +10,10 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12">
-                        <h4>Thanh toán</h4>
+                        <h4>Thông tin đơn hàng</h4>
                         <ul>
                             <li><a href="{{ route('home') }}">Trang chủ</a></li>
-                            <li><a href="javascript:;">Trang chủ</a></li>
+                            <li><a href="javascript:;">Thông tin đơn hàng</a></li>
                         </ul>
                     </div>
                 </div>
@@ -254,11 +254,11 @@
             $('#submitCheckoutForm').on('click', function(e) {
                 e.preventDefault();
                 if ($('#shipping_method_id').val() == "") {
-                    toastr.error('Shipping method is requred');
+                    toastr.error('Vui lòng chọn hình thức vận chuyển');
                 } else if ($('#shipping_address_id').val() == "") {
-                    toastr.error('Shipping address is requred');
+                    toastr.error('Vui lòng nhập địa chỉ nhận hàng');
                 } else if (!$('.agree_term').prop('checked')) {
-                    toastr.error('You have to agree website terms and conditions');
+                    toastr.error('Vui lòng đọc và xác nhận điều khoản và dịch vụ');
                 } else {
                     $.ajax({
                         url: "{{ route('user.checkout.form-submit') }}",

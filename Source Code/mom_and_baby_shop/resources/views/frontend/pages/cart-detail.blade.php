@@ -75,7 +75,7 @@
                                             <td class="wsus__pro_select">
                                                 <div class="product_qty_wrapper">
                                                     <button class="btn btn-danger product-decrement">-</button>
-                                                    <input class="product-qty" data-rowid="{{$item->rowId}}" type="text" min="1" max="100" value="{{$item->qty}}" readonly />
+                                                    <input class="product-qty" data-rowid="{{$item->rowId}}" type="text" min="1" max="100" oninput="this.value = this.value.replace(/[^0-9]/g, '');" value="{{$item->qty}}" data-initial-qty="{{$item->qty}}"/>
                                                     <button class="btn btn-success product-increment">+</button>
                                                 </div>
                                             </td>
@@ -124,27 +124,24 @@
     <section id="wsus__single_banner">
         <div class="container">
             <div class="row">
-                <div class="col-xl-6 col-lg-6">
-                    <div class="wsus__single_banner_content">
-                        <div class="wsus__single_banner_img">
-                            {{-- <img src="images/single_banner_2.jpg" alt="banner" class="img-fluid w-100"> --}}
-                        </div>
-                        <div class="wsus__single_banner_text">
-                            <h6>sell on <span>35% off</span></h6>
-                            <h3>smart watch</h3>
-                            <a class="shop_btn" href="#">shop now</a>
+                <div class="col-xl-6 col-md-6">
+                    <div class="wsus__offer_details_banner">
+                        <img src="{{asset('frontend/images/banner_flash_sale2.png')}}" alt="offrt img" class="img-fluid w-100">
+                        <div class="wsus__offer_details_banner_text">
+                            <p>Sữa nhập khẩu</p>
+                            <span>Giảm giá</span>
+                            <p>Lên tới 50%</p>
+                            <p><b>trong hôm nay</b></p>
                         </div>
                     </div>
                 </div>
-                <div class="col-xl-6 col-lg-6">
-                    <div class="wsus__single_banner_content single_banner_2">
-                        <div class="wsus__single_banner_img">
-                            {{-- <img src="images/single_banner_3.jpg" alt="banner" class="img-fluid w-100"> --}}
-                        </div>
-                        <div class="wsus__single_banner_text">
-                            <h6>New Collection</h6>
-                            <h3>Cosmetics</h3>
-                            <a class="shop_btn" href="#">shop now</a>
+                <div class="col-xl-6 col-md-6">
+                    <div class="wsus__offer_details_banner">
+                        <img src="{{asset('frontend/images/banner_flash_sale3.png')}}" alt="offrt img" class="img-fluid w-100">
+                        <div class="wsus__offer_details_banner_text">
+                            <p>Tã bỉm</p>
+                            <span>Giảm giá</span>
+                            <p>Lên tới 30%</p>
                         </div>
                     </div>
                 </div>
@@ -169,7 +166,38 @@ $(document).ready(function(){
     function formatCurrency(amount) {
         return amount.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }).replace('₫', 'VNĐ');
     }
+    $('.product-qty').on('change', function(e){
+        let input = $(this);
+        let quantity = parseInt(input.val());
+        let rowId = input.data('rowid');
+        let initialQty = input.data('initial-qty');
 
+        $.ajax({
+            url: "{{ route('cart.update-quantity') }}",
+            method: 'POST',
+            data: {
+                rowId: rowId,
+                quantity: quantity
+            },
+            success: function(data){
+                if(data.status === 'success'){
+                    let productId = '#' + rowId;
+                    let totalAmount = data.product_total;
+                    input.data('initial-qty', quantity); 
+                    $(productId).text(formatCurrency(totalAmount)); 
+                    renderCartSubTotal(); 
+                    toastr.success(data.message); 
+                } else if (data.status === 'error'){
+                    toastr.error(data.message);
+                    input.val(initialQty); 
+                }
+            },
+            error: function(data){
+                toastr.error('Đã xảy ra lỗi khi cập nhật số lượng sản phẩm.');
+                input.val(initialQty); 
+            }
+        });
+    });
     // Increment product quantity
     $('.product-increment').on('click', function(e){
         let input = $(this).siblings('.product-qty');

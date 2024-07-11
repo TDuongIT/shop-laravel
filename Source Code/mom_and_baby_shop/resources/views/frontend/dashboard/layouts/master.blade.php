@@ -7,7 +7,7 @@
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, target-densityDpi=device-dpi" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <title>One Shop || e-Commerce HTML Template</title>
+  <title>Cửa hàng mẹ và bé</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="{{asset('frontend/css/all.min.css')}}">
   <link rel="stylesheet" href="{{asset('frontend/css/bootstrap.min.css')}}">
@@ -40,12 +40,12 @@
   <!--=============================
     DASHBOARD MENU START
   ==============================-->
-  <div class="wsus__dashboard_menu">
+  {{-- <div class="wsus__dashboard_menu">
     <div class="wsusd__dashboard_user">
       <img src="images/dashboard_user.jpg" alt="img" class="img-fluid">
       <p>anik roy</p>
     </div>
-  </div>
+  </div> --}}
   <!--=============================
     DASHBOARD MENU END
   ==============================-->

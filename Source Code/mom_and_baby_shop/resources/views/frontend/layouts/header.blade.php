@@ -65,7 +65,6 @@
             <h5>Tổng tiền <span id="mini_cart_subtotal">{{getCartTotal()}}</span></h5>
             <div class="wsus__minicart_btn_area">
                 <a class="common_btn" href="{{route('cart-details')}}">Xem giỏ hàng</a>
-                <a class="common_btn">Thanh toán</a>
             </div>
         </div>
     </div>

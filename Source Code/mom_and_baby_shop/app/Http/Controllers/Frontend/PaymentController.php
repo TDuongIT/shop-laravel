@@ -24,7 +24,8 @@ class PaymentController extends Controller
 
     public function paymentSuccess()
     {
-        return view('frontend.pages.payment-success');
+        $order = Order::where('user_id', Auth::id())->latest()->first();
+        return view('frontend.pages.payment-success', compact('order'));
     }
 
     public function storeOrder($paymentMethod, $paymentStatus, $paidAmount)
@@ -129,7 +130,7 @@ class PaymentController extends Controller
     {
         $vnp_HashSecret = "986GSPEQ0VW3ZU76TOVRVQ3XG5E48IOL"; // Chuỗi bí mật
         $inputData = $request->all();
-
+    
         $vnp_SecureHash = $inputData['vnp_SecureHash'];
         unset($inputData['vnp_SecureHashType']);
         unset($inputData['vnp_SecureHash']);
@@ -139,22 +140,24 @@ class PaymentController extends Controller
             $hashData .= urlencode($key) . "=" . urlencode($value) . '&';
         }
         $secureHash = hash_hmac('sha512', rtrim($hashData, '&'), $vnp_HashSecret);
-
+    
         if ($secureHash == $vnp_SecureHash) {
             if ($inputData['vnp_ResponseCode'] == '00') {
                 // Thanh toán thành công
                 $this->storeOrder('VNPAY', 1, $inputData['vnp_Amount'] / 100);
+                $order = Order::where('user_id', Auth::id())->latest()->first(); 
                 $this->clearSession();
-                return view('frontend.pages.payment-success');
+                return view('frontend.pages.payment-success', compact('order'));
             } else {
                 // Thanh toán không thành công
-                // return view('frontend.pages.payment-failure');
+                return view('frontend.pages.payment-failure');
             }
         } else {
             // Sai chữ ký
-            // return view('frontend.pages.payment-failure');
+            return view('frontend.pages.payment-failure');
         }
     }
+    
 
     public function payWithCod(Request $request)
     {

@@ -30,12 +30,13 @@ class UserOrderController extends Controller
             foreach ($orderDetails as $orderDetail) {
                 $product = Product::findOrFail($orderDetail->product_id);
                 $product->quantity += $orderDetail->qty;
-                $product->save();
+                $product->save();   
             }
             $order->order_status = 'canceled';
             $order->save();
-
             return response(['status' => 'success', 'message' => 'Hủy đơn hàng thành công!']);
+        }elseif ($order->order_status === 'canceled') {
+            return response(['status' => 'error', 'message' => 'Đơn hàng đã được hủy trước đó!']);
         }
 
         return response(['status' => 'error', 'message' => 'Đơn hàng đã được chuẩn bị, không thể hủy']);

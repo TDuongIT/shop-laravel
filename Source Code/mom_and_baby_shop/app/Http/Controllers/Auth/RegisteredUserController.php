@@ -32,6 +32,17 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:' . User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ], [
+            'name.required' => 'Vui lòng nhập Tên.',
+            'name.string' => 'Vui lòng nhập đúng định dạng Tên.',
+            'name.max' => 'Tên không được dài quá 255 ký tự.',
+            'email.required' => 'Vui lòng nhập Email.',
+            'email.string' => 'Vui lòng nhập đúng định dạng email.',
+            'email.email' => 'Email không hợp lệ.',
+            'email.max' => 'Email không được dài quá 255 ký tự.',
+            'email.unique' => 'Email này đã được sử dụng.',
+            'password.required' => 'Vui lòng nhập mật khẩu.',
+            'password.confirmed' => 'Xác nhận mật khẩu không khớp.',
         ]);
 
         $user = User::create([

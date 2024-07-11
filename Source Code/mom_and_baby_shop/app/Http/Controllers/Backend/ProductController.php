@@ -42,7 +42,7 @@ class ProductController extends Controller
     {
         $request->validate([
             'image' => ['required', 'image', 'max:3000'],
-            'name' => ['required', 'max:200'],
+            'name' => ['required', 'max:200', 'unique:products,name'],
             'category' => ['required'],
             'brand' => ['required'],
             'import_price' => ['required', 'numeric'],
@@ -59,6 +59,8 @@ class ProductController extends Controller
             'image.max' => 'Dung lượng hình ảnh tối đa là 3MB.',
             'name.required' => 'Vui lòng nhập tên sản phẩm.',
             'name.max' => 'Tên sản phẩm không được vượt quá 200 ký tự.',
+            'name.unique' => 'Sản phẩm đã tồn tại.',
+
             'category.required' => 'Vui lòng chọn danh mục sản phẩm.',
             'brand.required' => 'Vui lòng chọn thương hiệu của sản phẩm.',
             'import_price.required' => 'Vui lòng nhập giá nhập của sản phẩm.',

@@ -15,12 +15,6 @@
             "
                 alt="product" class="img-fluid w-100 img_2" />
         </a>
-        <ul class="wsus__single_pro_icon">
-            <li><a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal-{{$product->id}}"><i
-                        class="far fa-eye"></i></a></li>
-            <li><a href="#"><i class="far fa-heart"></i></a></li>
-            <li><a href="#"><i class="far fa-random"></i></a>
-        </ul>
         <div class="wsus__product_details">
             <a class="wsus__category" href="#">{{ $product->category->name }} </a>
             <p class="wsus__pro_rating">
@@ -47,7 +41,11 @@
             <form class="shopping-cart-form">
                 <input type="hidden" name="product_id" value="{{$product->id}}">
                 <input name="quantity" type="hidden" min="1" max="100" value="1" />
-                <button class="add_cart btn" href="#" type="submit">Thêm vào giỏ</button>
+                @if ($product->quantity > 0)
+                    <button class="add_cart btn" href="#" type="submit">Thêm vào giỏ</button>
+                @else
+                    <button class="add_cart btn out_of_stock" href="#" type="submit">Hết hàng</button>
+                @endif
             </form>
         </div>
     </div>

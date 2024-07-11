@@ -18,6 +18,8 @@ class CartController extends Controller
             return response(['status' => 'error', 'message' => 'Sản phẩm hiện đang hết hàng']);
         }elseif($product->quantity < $request->quantity){
             return response(['status' => 'error', 'message' => 'Số lượng sản phẩm của cửa hàng không đủ']);
+        }elseif($request->quantity === null){
+            return response(['status' => 'error', 'message' => 'Vui lòng nhập số lượng sản phẩm']);
         }
         $productPrice = 0;
 
