@@ -93,8 +93,5 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => 'user', 'as' => 
     Route::post('vnpay/payment', [PaymentController::class, 'payWithVnPay'])->name('vnpay.payment');
 
     Route::post('review', [ReviewController::class, 'create'])->name('review.create');
-
     Route::post('blog-comment', [BlogController::class, 'comment'])->name('blog-comment');
-
-
 });

@@ -62,7 +62,6 @@ class RevenueController extends Controller
             }
         }
 
-        // Find the best-selling product
         $bestSellingProduct = null;
         if (!empty($productSales)) {
             $bestSellingProduct = collect($productSales)->sortByDesc('qty')->first();

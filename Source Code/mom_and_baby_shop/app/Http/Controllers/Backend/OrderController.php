@@ -64,11 +64,8 @@ class OrderController extends Controller
     public function destroy(string $id)
     {
         $order = Order::findOrFail($id);
-
         $order->orderProducts()->delete();
-
         $order->delete();
-
         return response(['status' => 'success', 'message' => 'Xóa đơn hàng thành công!']);
     }
 
