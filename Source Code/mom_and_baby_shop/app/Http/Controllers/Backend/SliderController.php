@@ -91,7 +91,7 @@ class SliderController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'banner' => ['required', 'image', 'max:2000'],
+            'banner' => ['image', 'max:2000'],
             'type' => ['string', 'max:200'],
             'title' => ['required', 'max:200'],
             'starting_price' => ['max:200'],

@@ -55,7 +55,6 @@ function getCartTotal(){
     return $total;
 }
 
-/** get payable total amount */
 function getMainCartTotal(){
     if(Session::has('coupon')){
         $coupon = Session::get('coupon');
@@ -73,7 +72,6 @@ function getMainCartTotal(){
     }
 }
 
-/** get cart discount */
 function getCartDiscount(){
     if(Session::has('coupon')){
         $coupon = Session::get('coupon');

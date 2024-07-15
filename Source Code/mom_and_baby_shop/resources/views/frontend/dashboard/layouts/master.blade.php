@@ -35,22 +35,6 @@
 </head>
 
 <body>
-
-
-  <!--=============================
-    DASHBOARD MENU START
-  ==============================-->
-  {{-- <div class="wsus__dashboard_menu">
-    <div class="wsusd__dashboard_user">
-      <img src="images/dashboard_user.jpg" alt="img" class="img-fluid">
-      <p>anik roy</p>
-    </div>
-  </div> --}}
-  <!--=============================
-    DASHBOARD MENU END
-  ==============================-->
-
-
   <!--=============================
     DASHBOARD START
   ==============================-->
@@ -121,7 +105,7 @@
         @endforeach
     @endif
   </script>
-      <!-- Dynamic Delete alart -->
+      <!-- Delete alart -->
       <script>
         $(document).ready(function(){
             $.ajaxSetup({

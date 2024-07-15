@@ -189,7 +189,6 @@
             })
 
 
-            /** get child categories **/
             $('body').on('change', '.sub-category', function(e){
                 let id = $(this).val();
                 $.ajax({
@@ -199,7 +198,7 @@
                         id:id
                     },
                     success: function(data){
-                        $('.child-category').html('<option value="">Select</option>')
+                        $('.child-category').html('<option value="">Chọn</option>')
 
                         $.each(data, function(i, item){
                             $('.child-category').append(`<option value="${item.id}">${item.name}</option>`)

@@ -14,6 +14,7 @@ use App\Http\Controllers\Frontend\CheckOutController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\ReviewController;
 use App\Http\Controllers\Frontend\BlogController;
+use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\UserOrderController;
 
 
@@ -46,14 +47,12 @@ Route::get('flash-sale',[FlashSaleController::class, 'index'])->name('flash-sale
 Route::get('products', [FrontendProductController::class, 'productsIndex'])->name('products.index');
 Route::get('product-detail/{id}',[FrontendProductController::class, 'showProduct'])->name('product-detail');
 
-
-
 Route::get('blog-details/{id}', [BlogController::class, 'blogDetails'])->name('blog-details');
 Route::get('blog', [BlogController::class, 'blog'])->name('blog');
 
-// routes/web.php
-Route::get('/products/type/{type}', [Homecontroller::class, 'filterByType'])->name('products.filterByType');
+Route::get('contact', [ContactController::class, 'index'])->name('contact');
 
+Route::get('/products/type/{type}', [Homecontroller::class, 'filterByType'])->name('products.filterByType');
 
 Route::post('add-to-cart',[CartController::class, 'addToCart'])->name('add-to-cart');
 Route::get('cart-details',[CartController::class, 'cartDetails'])->name('cart-details');
@@ -64,10 +63,9 @@ Route::get('cart-count', [CartController::class, 'getCartCount'])->name('cart-co
 Route::get('cart-products', [CartController::class, 'getCartProducts'])->name('cart-products');
 Route::post('cart/remove-sidebar-product', [CartController::class, 'removeSidebarProduct'])->name('cart.remove-sidebar-product');
 Route::get('cart/sidebar-product-total', [CartController::class, 'cartTotal'])->name('cart.sidebar-product-total');
+
 Route::get('apply-coupon', [CartController::class, 'applyCoupon'])->name('apply-coupon');
 Route::get('coupon-calculation', [CartController::class, 'couponCalculation'])->name('coupon-calculation');
-
-
 
 Route::group(['middleware' => ['auth', 'verified'], 'prefix' => 'user', 'as' => 'user.'], function(){
     Route::get('dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
@@ -86,7 +84,6 @@ Route::group(['middleware' => ['auth', 'verified'], 'prefix' => 'user', 'as' => 
     Route::post('checkout/address-create', [CheckOutController::class, 'createAddress'])->name('checkout.address.create');
     Route::post('checkout/form-submit', [CheckOutController::class, 'checkOutFormSubmit'])->name('checkout.form-submit');
     Route::get('payment', [PaymentController::class, 'index'])->name('payment');
-
     Route::get('payment-success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');
     Route::get('cod/payment', [PaymentController::class, 'payWithCod'])->name('cod.payment');
     Route::get('vnpay-payment-success', [PaymentController::class, 'paymentVnPaySuccess'])->name('vnpay-payment.success');

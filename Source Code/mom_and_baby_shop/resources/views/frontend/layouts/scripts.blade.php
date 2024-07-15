@@ -133,17 +133,7 @@
                 }
             })
         }
-        function renderRating(rating) {
-        var stars = '';
-        for (var i = 1; i <= 5; i++) {
-            if (i <= Math.round(rating)) {
-                stars += '<i class="fas fa-star"></i>';
-            } else {
-                stars += '<i class="far fa-star"></i>';
-            }
-        }
-        return stars;
-    }
+
 
     $('.filter-btn').click(function() {
         var filter = $(this).data('filter');
@@ -170,9 +160,6 @@
                                 </div>
                                 <div class="wsus__hot_deals__single_text">
                                     <h5 class="d-inline-block text-truncate text-ellipsis" style="max-width: 150px;" data-toggle="tooltip" data-placement="top" title="${product.name}">${product.name}</h5>
-                                    <p class="wsus__rating">
-                                        ${renderRating(product.reviews_avg)}
-                                    </p>
                                     <p class="wsus__tk">${formattedPrice}</p>
                                 </div>
                             </a>

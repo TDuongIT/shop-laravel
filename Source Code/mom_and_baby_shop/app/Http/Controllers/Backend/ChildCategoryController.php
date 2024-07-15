@@ -126,7 +126,6 @@ class ChildCategoryController extends Controller
     {
         $childCategory = ChildCategory::findOrFail($id);
         $productChildCategory = Product::where('child_category_id', $childCategory->id)->count();
-        // dd($productChildCategory);
         if($productChildCategory > 0){
             return response(['status' => 'error', 'message' => 'Vui lòng xóa sản phẩm chứa danh mục con này trước khi xóa danh mục con!']);
         }

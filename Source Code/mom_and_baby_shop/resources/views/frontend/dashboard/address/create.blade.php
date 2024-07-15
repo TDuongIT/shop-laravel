@@ -30,9 +30,6 @@
                                             <input type="text" placeholder="Số điện thoại" name="phone">
                                         </div>
                                     </div>
-                                    {{-- @php
-                                        dump($addresses);
-                                    @endphp --}}
                                     <div class="col-xl-6 col-md-6">
                                         <div class="wsus__add_address_single">
                                             <label for="province">Tỉnh <b>*</b></label>

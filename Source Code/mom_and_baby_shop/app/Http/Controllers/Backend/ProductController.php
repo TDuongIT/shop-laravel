@@ -76,7 +76,6 @@ class ProductController extends Controller
             'offer_end_date.after_or_equal' => 'Ngày kết thúc ưu đãi phải sau hoặc bằng ngày bắt đầu ưu đãi.',
         ]);
 
-        /** Handle the image upload */
         $imagePath = $this->uploadImage($request, 'image', 'uploads');
 
         $product = new Product();
@@ -165,7 +164,6 @@ class ProductController extends Controller
 
         $product = Product::findOrFail($id);
 
-        /** Handle the image upload */
         $imagePath = $this->updateImage($request, 'image', 'uploads', $product->main_image);
 
         $product->main_image = empty(!$imagePath) ? $imagePath : $product->main_image;

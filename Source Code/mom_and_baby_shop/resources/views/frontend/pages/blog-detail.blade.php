@@ -42,16 +42,7 @@
                             <h1>{!!$blog->title!!}</h1>
                             {!!$blog->description!!}
                         </div>
-                        {{-- <div class="wsus__share_blog">
-                            <p>share:</p>
-                            <ul>
-                                <li><a class="facebook" href="https://www.facebook.com/sharer/sharer.php?u={{url()->current()}}"><i class="fab fa-facebook-f"></i></a></li>
 
-                                <li><a class="twitter" href="https://twitter.com/share?url={{url()->current()}}&text={{$blog->title}}"><i class="fab fa-twitter"></i></a></li>
-
-                                <li><a class="linkedin" href="https://www.linkedin.com/shareArticle?url={{url()->current()}}&title={{$blog->title}}&summary={{limitText($blog->description, 50)}}"><i class="fab fa-linkedin-in"></i></a></li>
-                            </ul>
-                        </div> --}}
                         @if (count($recentBlogs) != 0)
                         <div class="wsus__related_post">
                             <div class="row">
@@ -116,7 +107,7 @@
 
                                     <div class="col-xl-12">
                                         <div class="wsus__single_com">
-                                            <textarea rows="5" placeholder="Your Comment" name="comment"></textarea>
+                                            <textarea rows="5" placeholder="Bình luận" name="comment"></textarea>
                                             <input type="hidden" name="blog_id" value="{{$blog->id}}">
                                         </div>
                                     </div>

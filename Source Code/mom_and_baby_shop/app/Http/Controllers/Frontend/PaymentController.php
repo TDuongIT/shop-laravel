@@ -45,7 +45,6 @@ class PaymentController extends Controller
         $order->order_status = 'pending';
         $order->save();
 
-        // store order products
         foreach(\Cart::content() as $item){
             $product = Product::find($item->id);
             $orderProduct = new OrderProduct();
@@ -56,7 +55,6 @@ class PaymentController extends Controller
             $orderProduct->qty = $item->qty;
             $orderProduct->save();
 
-            // update product quantity
             $updatedQty = ($product->quantity - $item->qty);
             $product->quantity = $updatedQty;
             $product->save();
@@ -128,7 +126,7 @@ class PaymentController extends Controller
 
     public function paymentVnPaySuccess(Request $request)
     {
-        $vnp_HashSecret = "986GSPEQ0VW3ZU76TOVRVQ3XG5E48IOL"; // Chuỗi bí mật
+        $vnp_HashSecret = "986GSPEQ0VW3ZU76TOVRVQ3XG5E48IOL"; 
         $inputData = $request->all();
     
         $vnp_SecureHash = $inputData['vnp_SecureHash'];
@@ -143,17 +141,14 @@ class PaymentController extends Controller
     
         if ($secureHash == $vnp_SecureHash) {
             if ($inputData['vnp_ResponseCode'] == '00') {
-                // Thanh toán thành công
                 $this->storeOrder('VNPAY', 1, $inputData['vnp_Amount'] / 100);
                 $order = Order::where('user_id', Auth::id())->latest()->first(); 
                 $this->clearSession();
                 return view('frontend.pages.payment-success', compact('order'));
             } else {
-                // Thanh toán không thành công
                 return view('frontend.pages.payment-failure');
             }
         } else {
-            // Sai chữ ký
             return view('frontend.pages.payment-failure');
         }
     }
@@ -161,11 +156,9 @@ class PaymentController extends Controller
 
     public function payWithCod(Request $request)
     {
-        // amount calculation
         $total = getFinalPayableAmount();
         $payableAmount = round($total, 2);
         $this->storeOrder('COD', 0, $payableAmount);
-        // clear session
         $this->clearSession();
 
         return redirect()->route('user.payment.success');

@@ -1950,7 +1950,7 @@ MONTHLY TOP PRODUCT START
     height: 100%;
     top: 0;
     left: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.1);
 }
 
 .wsus__monthly_top_banner_text {
@@ -6279,7 +6279,7 @@ WISHLIST PAGE START
     font-size: 0;
     width: 30px;
     height: 8px;
-    background: #76c3ff;
+    background: #bdd989;
     border-radius: 50px;
     margin: 0 5px;
     outline: 0;
@@ -6287,7 +6287,7 @@ WISHLIST PAGE START
 }
 
 .wsus__related_post .slick-dots li.slick-active button {
-    background: #0086ee;
+    background: #79b015;
 }
 
 .wsus__comment_area {

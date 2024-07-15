@@ -30,7 +30,7 @@ class HomeController extends Controller
         $diaperProducts = Product::with('category', 'productImageGalleries')->whereHas('category', function($query) {
             $query->where('name', 'Bỉm tã - Vệ sinh');
         })->get();
-        // $productsTopRate = ProductReview::whereIn('rating', [4, 5])->where('status', 1)->get();
+        
         $topRatedProducts =  Product::withCount(['reviews as total_reviews' => function ($query) {
             $query->where('rating', '=', 5)->where('status', '=', 1);
         }])
@@ -59,7 +59,7 @@ class HomeController extends Controller
     public function filterByType($type)
     {
 
-            $products = Product::where('product_type', $type)->get();
+        $products = Product::where('product_type', $type)->get();
     
         return response()->json($products);
     }

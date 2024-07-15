@@ -51,7 +51,6 @@
                                             <div class="wsus__topbar_select">
                                                 <select class="select_2 district" id="district" name="district">
                                                     <option value="">Chọn Quận/Huyện</option>
-                                                    {{-- Districts will be loaded via JavaScript --}}
                                                 </select>
                                             </div>
                                         </div>
@@ -62,7 +61,6 @@
                                             <div class="wsus__topbar_select">
                                                 <select class="select_2 ward" id="ward" name="ward">
                                                     <option>Chọn Phường/Xã</option>
-                                                    {{-- Wards will be loaded via JavaScript --}}
                                                 </select>
                                             </div>
                                         </div>
@@ -135,7 +133,6 @@ $(document).ready(function(){
         }
     }
 
-    // Initial load
     var initialProvince = '{{ $address->province }}';
     var initialDistrict = '{{ $address->district }}';
     var initialWard = '{{ $address->ward }}';
@@ -148,7 +145,6 @@ $(document).ready(function(){
         loadWards(initialProvince, initialDistrict, initialWard);
     }
 
-    // Event listeners
     $('.province').on('change', function(){
         var provinceName = $(this).val();
         loadDistricts(provinceName);

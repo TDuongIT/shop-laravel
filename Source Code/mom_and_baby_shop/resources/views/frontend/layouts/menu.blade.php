@@ -21,7 +21,6 @@
                         <i class="far fa-bars"></i>
                     </div>
                     <ul class="wsus_menu_cat_item show_home toggle_menu">
-                        {{-- <li><a href="#"><i class="fas fa-star"></i> hot promotions</a></li> --}}
                         @foreach ($categories as $category)
                             <li><a class="{{ count($category->subCategories) > 0 ? 'wsus__droap_arrow' : '' }}"
                                     href="{{route('products.index', ['category' => $category->id])}}">{{ $category->name }}</a>
@@ -43,17 +42,15 @@
                                 @endif
                             </li>
                         @endforeach
-                        {{-- <li><a href="#"><i class="fal fa-gem"></i> View All Categories</a></li> --}}
                     </ul>
 
                     <ul class="wsus__menu_item">
                         <li><a  class="{{setActive(['home'])}}" href="{{url('/')}}">Trang chủ</a></li>
                         <li><a class="{{setActive(['blog'])}}" href="{{route('blog')}}">Bài viết</a></li>
                         <li><a class="{{setActive(['flash-sale'])}}" href="{{route('flash-sale')}}">Sản phẩm giảm giá</a></li>
-                        <li><a href="daily_deals.html">Liên hệ</a></li>
+                        <li><a class="{{setActive(['contact'])}}" href="{{route('contact')}}">Liên hệ</a></li>
                     </ul>
                     <ul class="wsus__menu_item wsus__menu_item_right">
-                        {{-- <li><a href="{{route('product-traking.index')}}">track order</a></li> --}}
                         @if (auth()->check())
                             @if (auth()->user()->role === 'user' && auth()->user()->status === 'active')
                                 <li><a href="{{ route('user.profile') }}">Quản lý</a></li>
@@ -80,13 +77,9 @@
 <section id="wsus__mobile_menu">
     <span class="wsus__mobile_menu_close"><i class="fal fa-times"></i></span>
     <ul class="wsus__mobile_menu_header_icon d-inline-flex">
-
-        <li><a href="wishlist.html"><i class="far fa-heart"></i> <span>2</span></a></li>
-
-        <li><a href="compare.html"><i class="far fa-random"></i> </i><span>3</span></a></li>
     </ul>
     <form>
-        <input type="text" placeholder="Search">
+        <input type="text" placeholder="Tìm kiếm">
         <button type="submit"><i class="far fa-search"></i></button>
     </form>
 
@@ -97,7 +90,7 @@
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile"
-                role="tab" aria-controls="pills-profile" aria-selected="false">main menu</button>
+                role="tab" aria-controls="pills-profile" aria-selected="false">Menu</button>
         </li>
     </ul>
     <div class="tab-content" id="pills-tabContent">
@@ -134,46 +127,10 @@
             <div class="wsus__mobile_menu_main_menu">
                 <div class="accordion accordion-flush" id="accordionFlushExample2">
                     <ul>
-                        <li><a href="index.html">home</a></li>
-                        <li><a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseThree" aria-expanded="false"
-                                aria-controls="flush-collapseThree">shop</a>
-                            <div id="flush-collapseThree" class="accordion-collapse collapse"
-                                data-bs-parent="#accordionFlushExample2">
-                                <div class="accordion-body">
-                                    <ul>
-                                        <li><a href="#">men's</a></li>
-                                        <li><a href="#">wemen's</a></li>
-                                        <li><a href="#">kid's</a></li>
-                                        <li><a href="#">others</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </li>
-                        <li><a href="vendor.html">vendor</a></li>
-                        <li><a href="blog.html">blog</a></li>
-                        <li><a href="daily_deals.html">campain</a></li>
-                        <li><a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseThree101" aria-expanded="false"
-                                aria-controls="flush-collapseThree101">pages</a>
-                            <div id="flush-collapseThree101" class="accordion-collapse collapse"
-                                data-bs-parent="#accordionFlushExample2">
-                                <div class="accordion-body">
-                                    <ul>
-                                        <li><a href="404.html">404</a></li>
-                                        <li><a href="faqs.html">faq</a></li>
-                                        <li><a href="invoice.html">invoice</a></li>
-                                        <li><a href="about_us.html">about</a></li>
-                                        <li><a href="team.html">team</a></li>
-                                        <li><a href="product_grid_view.html">product grid view</a></li>
-                                        <li><a href="product_grid_view.html">product list view</a></li>
-                                        <li><a href="team_details.html">team details</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </li>
-                        <li><a href="track_order.html">track order</a></li>
-                        <li><a href="daily_deals.html">daily deals</a></li>
+                        <li><a  class="{{setActive(['home'])}}" href="{{url('/')}}">Trang chủ</a></li>
+                        <li><a class="{{setActive(['blog'])}}" href="{{route('blog')}}">Bài viết</a></li>
+                        <li><a class="{{setActive(['flash-sale'])}}" href="{{route('flash-sale')}}">Sản phẩm giảm giá</a></li>
+                        <li><a class="{{setActive(['contact'])}}" href="{{route('contact')}}">Liên hệ</a></li>
                     </ul>
                 </div>
             </div>
