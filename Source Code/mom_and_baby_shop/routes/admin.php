@@ -91,3 +91,4 @@ Route::post('manage-user', [ManageUserController::class, 'create'])->name('manag
 Route::get('revenue', [RevenueController::class, 'index'])->name('revenue.index');
 Route::get('revenue-date', [RevenueController::class, 'revenueByDate'])->name('revenue.by-date');
 
+

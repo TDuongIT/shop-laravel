@@ -29,6 +29,9 @@ class ProductDataTable extends DataTable
         ->editColumn('import_price', function ($product) {
             return new HtmlString(number_format($product->import_price, 0, ',', '.') . ' VNĐ');
         })
+        ->editColumn('created_at', function ($row) {
+            return $row->created_at->format('d/m/Y'); 
+        })
         ->addColumn('action', function($query){
             $editBtn = "<a href='".route('admin.products.edit', $query->id)."' class='btn btn-primary'><i class='far fa-edit'></i></a>";
             $deleteBtn = "<a href='".route('admin.products.destroy', $query->id)."' class='btn btn-danger ml-2 delete-item'><i class='far fa-trash-alt'></i></a>";
@@ -129,12 +132,13 @@ class ProductDataTable extends DataTable
             Column::make('price')->title('Giá bán')->width(100),
             Column::make('import_price')->title('Giá nhập')->width(100),
             Column::make('quantity')->title('Số lượng'),
+            Column::make('created_at')->title('Ngày nhập hàng'),
             Column::make('product_type')->title('Loại sản phẩm'),
             Column::make('status')->title('Trạng thái'),
             Column::computed('action')
             ->exportable(false)
             ->printable(false)
-            ->width(200)
+            ->width(150)
             ->addClass('text-center')
             ->title('Hành động'),
         ];

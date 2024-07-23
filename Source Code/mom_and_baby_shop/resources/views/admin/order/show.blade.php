@@ -20,6 +20,7 @@
                     <div class="invoice-title">
                       <h2></h2>
                       <div class="invoice-number">Đơn hàng #{{$order->invocie_id}}</div>
+                      <img class="d-none qr_code" style="width:100px" src="{{asset('backend/assets/img/qrcode.jpg')}}" alt="">
                     </div>
                     <hr>
                     <div class="row">
@@ -129,7 +130,7 @@
                         <hr class="mt-2 mb-2">
                         <div class="invoice-detail-item">
                           <div class="invoice-detail-name">Tổng tiền đơn hàng</div>
-                          <div class="invoice-detail-value invoice-detail-value-lg"> {{number_format($order->amount, 0, ',', '.')}} VNĐ</div>
+                          <div class="invoice-detail-value invoice-detail-value-lg"> {{number_format(($order->sub_total + (@$shipping->cost ?? 0) - (@$coupon->discount ?? 0)), 0, ',', '.')}} VNĐ</div>
                         </div>
                       </div>
                     </div>
@@ -138,7 +139,7 @@
               </div>
               <hr>
               <div class="text-md-right">
-                <button class="btn btn-warning btn-icon icon-left print_invoice"><i class="fas fa-print"></i> Print</button>
+                <button class="btn btn-warning btn-icon icon-left print_invoice"><i class="fas fa-print"></i> In hóa đơn</button>
               </div>
             </div>
           </div>
@@ -195,6 +196,8 @@
                 $('body').html(printBody.html());
                 $('.order_status').addClass('d-none');
                 $('.payment_status').addClass('d-none');
+                $('.qr_code').addClass('d-block');
+
 
                 window.print();
 

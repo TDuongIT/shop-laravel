@@ -7,6 +7,7 @@ use App\Models\CodSetting;
 use App\Models\Order;
 use App\Models\OrderProduct;
 use App\Models\Product;
+use App\Models\Coupon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -41,7 +42,15 @@ class PaymentController extends Controller
         $order->payment_status = $paymentStatus;
         $order->order_address = json_encode(Session::get('address'));
         $order->shpping_method = json_encode(Session::get('shipping_method'));
-        $order->coupon = json_encode(Session::get('coupon'));
+        $couponOrder = Session::get('coupon');
+        $order->coupon = $couponOrder ? $couponOrder['coupon_code'] : ''; 
+        if ($couponOrder && isset($couponOrder['coupon_id'])) {
+            $coupon = Coupon::findOrFail($couponOrder['coupon_id']);
+            $coupon->quantity = $coupon->quantity - 1;
+            $coupon->total_used = $coupon->total_used + 1;
+            $coupon->save();
+        }
+    
         $order->order_status = 'pending';
         $order->save();
 

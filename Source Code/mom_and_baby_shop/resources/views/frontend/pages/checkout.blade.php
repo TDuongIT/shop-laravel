@@ -225,66 +225,6 @@
                 }
             });
 
-            function formatCurrency(amount) {
-                return amount.toLocaleString('vi-VN', {
-                    style: 'currency',
-                    currency: 'VND'
-                }).replace('₫', 'VNĐ');
-            }
-
-            $('input[type="radio"]').prop('checked', false);
-            $('#shipping_method_id').val("");
-            $('#shipping_address_id').val("");
-
-            $('.shipping_method').on('click', function() {
-                let shippingFee = $(this).data('id');
-                let currentTotalAmount = $('#total_amount').data('id')
-                let totalAmount = currentTotalAmount + shippingFee;
-
-                $('#shipping_method_id').val($(this).val());
-                $('#shipping_fee').text(formatCurrency(shippingFee));
-
-                $('#total_amount').text(formatCurrency(totalAmount))
-            })
-
-            $('.shipping_address').on('click', function() {
-                $('#shipping_address_id').val($(this).data('id'));
-            })
-
-            $('#submitCheckoutForm').on('click', function(e) {
-                e.preventDefault();
-                if ($('#shipping_method_id').val() == "") {
-                    toastr.error('Vui lòng chọn hình thức vận chuyển');
-                } else if ($('#shipping_address_id').val() == "") {
-                    toastr.error('Vui lòng nhập địa chỉ nhận hàng');
-                } else if (!$('.agree_term').prop('checked')) {
-                    toastr.error('Vui lòng đọc và xác nhận điều khoản và dịch vụ');
-                } else {
-                    $.ajax({
-                        url: "{{ route('user.checkout.form-submit') }}",
-                        method: 'POST',
-                        data: $('#checkOutForm').serialize(),
-                        beforeSend: function() {
-                            $('#submitCheckoutForm').html(
-                                '<i class="fas fa-spinner fa-spin fa-1x"></i>')
-                        },
-                        success: function(data) {
-                            if (data.status === 'success') {
-                                $('#submitCheckoutForm').text('Place Order')
-                                // redirect user to next page
-                                window.location.href = data.redirect_url;
-                            }
-                        },
-                        error: function(data) {
-                            console.log(data);
-                        }
-                    })
-                }
-
-
-
-            })
-
             $('.province').on('change', function() {
                 var provinceName = $(this).val();
 
@@ -345,6 +285,33 @@
                 });
             });
 
+            function formatCurrency(amount) {
+                return amount.toLocaleString('vi-VN', {
+                    style: 'currency',
+                    currency: 'VND'
+                }).replace('₫', 'VNĐ');
+            }
+
+            $('input[type="radio"]').prop('checked', false);
+            $('#shipping_method_id').val("");
+            $('#shipping_address_id').val("");
+
+            let totalAmount = parseFloat($('#total_amount').data('id'));
+            $('.shipping_method').on('click', function() {
+                let shippingFee = $(this).data('id');
+                totalAmount = totalAmount + shippingFee;
+                $('#shipping_method_id').val($(this).val());
+                $('#shipping_fee').text(formatCurrency(shippingFee));
+                
+                $('#total_amount').text(formatCurrency(totalAmount))
+                return totalAmount;
+            })
+
+            $('.shipping_address').on('click', function() {
+                $('#shipping_address_id').val($(this).data('id'));
+            })
+
+
             $('#coupon_form').on('submit', function(e) {
                 e.preventDefault();
                 let formData = $(this).serialize();
@@ -367,27 +334,59 @@
                 })
             });
 
-            function calculateCouponDiscount() {
-            $.ajax({
-                method: 'GET',
-                url: "{{ route('coupon-calculation') }}",
-                success: function(data) {
-                    if (data.status === 'success') {
-                        $('#discount').text(formatCurrency(data.discount));
-
-                        // Update the total amount
-                        let currentTotalAmount = parseFloat($('#total_amount').data('id'));
-                        let newTotalAmount = currentTotalAmount - parseFloat(data.discount);
-                        $('#total_amount').text(formatCurrency(newTotalAmount)).data('id', newTotalAmount);
-                    }
-                },
-                error: function(data) {
-                    console.log(data);
+            $('#submitCheckoutForm').on('click', function(e) {
+                e.preventDefault();
+                if ($('#shipping_method_id').val() == "") {
+                    toastr.error('Vui lòng chọn hình thức vận chuyển');
+                } else if ($('#shipping_address_id').val() == "") {
+                    toastr.error('Vui lòng nhập địa chỉ nhận hàng');
+                } else if (!$('.agree_term').prop('checked')) {
+                    toastr.error('Vui lòng đọc và xác nhận điều khoản và dịch vụ');
+                } else {
+                    $.ajax({
+                        url: "{{ route('user.checkout.form-submit') }}",
+                        method: 'POST',
+                        data: $('#checkOutForm').serialize(),
+                        beforeSend: function() {
+                            $('#submitCheckoutForm').html(
+                                '<i class="fas fa-spinner fa-spin fa-1x"></i>')
+                        },
+                        success: function(data) {
+                            if (data.status === 'success') {
+                                $('#submitCheckoutForm').text('Place Order')
+                                // redirect user to next page
+                                window.location.href = data.redirect_url;
+                            }
+                        },
+                        error: function(data) {
+                            console.log(data);
+                        }
+                    })
                 }
-            });
-        }
 
-                
-        });
+
+
+            })
+
+            function calculateCouponDiscount() {
+                $.ajax({
+                    method: 'GET',
+                    url: "{{ route('coupon-calculation') }}",
+                    success: function(data) {
+                        if (data.status === 'success') {
+                            $('#discount').text(formatCurrency(data.discount));
+
+                            let newTotalAmount = totalAmount - parseFloat(data.discount);
+                            $('#total_amount').text(formatCurrency(newTotalAmount)).data('id', newTotalAmount);
+                        }
+                    },
+                    error: function(data) {
+                        console.log(data);
+                    }
+                });
+            }
+
+                    
+            });
     </script>
 @endpush

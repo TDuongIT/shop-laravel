@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\ShippingRule;
 use App\Models\UserAddress;
+use App\Models\Product;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Session;
@@ -21,6 +23,13 @@ class CheckOutController extends Controller
             $addressUser = UserAddress::where('user_id', Auth::user()->id)->get();
             $addresses = json_decode(Storage::get('vietnam-provinces.json'), true);
             $shippingMethods = ShippingRule::where('status', 1)->get();
+            // foreach (\Cart::content() as $item) {
+            //     $product = Product::find($item->id);
+            //     if ($product && $product->quantity < $item->qty) {
+            //         toastr('Số lượng sản phẩm ' . $product->name . ' vượt quá số lượng còn lại trong kho!', 'error', 'Lỗi');
+            //         return redirect()->back();
+            //     }
+            // }
             return view('frontend.pages.checkout', compact('addressUser','addresses', 'shippingMethods'));
         }
         toastr('Giỏ hàng đang trống, không thể thực thanh toán!', 'error', 'Lỗi');

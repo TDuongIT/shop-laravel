@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Coupon;
+use App\Models\Order;
+
+use Auth;
 use Cart;
 use Illuminate\Support\Facades\Session;
 
@@ -14,9 +17,10 @@ class CartController extends Controller
     public function addToCart(Request $request)
     {
         $product = Product::findOrFail($request->product_id);
-        if($product->quantity === 0){
+        $productQuantity = $product->quantity;
+        if($productQuantity === 0){
             return response(['status' => 'error', 'message' => 'Sản phẩm hiện đang hết hàng']);
-        }elseif($product->quantity < $request->quantity){
+        }elseif($productQuantity < $request->quantity){
             return response(['status' => 'error', 'message' => 'Số lượng sản phẩm của cửa hàng không đủ']);
         }elseif($request->quantity === null){
             return response(['status' => 'error', 'message' => 'Vui lòng nhập số lượng sản phẩm']);
@@ -32,6 +36,7 @@ class CartController extends Controller
         $cartData['id'] = $product->id;
         $cartData['name'] = $product->name;
         $cartData['qty'] = $request->quantity;
+        $productQuantity = $productQuantity - $cartData['qty'];
         $cartData['weight'] = 10;
         $cartData['options']['image'] = $product->main_image;
         $cartData['price'] = $productPrice;
@@ -47,6 +52,7 @@ class CartController extends Controller
         }
 
         $cartItems = Cart::content();
+        // dd($cartItems);
         return view('frontend.pages.cart-detail', compact('cartItems'));
     }
 
@@ -136,12 +142,21 @@ class CartController extends Controller
             return response(['status' => 'error', 'message' => 'Mã giảm giá không tồn tại!']);
         }elseif($coupon->end_date < date('Y-m-d')){
             return response(['status' => 'error', 'message' => 'Mã giảm giá đã hết hạn sử dụng!']);
-        }elseif($coupon->total_used >= $coupon->quantity){
+        }elseif($coupon->quantity === 0){
             return response(['status' => 'error', 'message' => 'Mã giảm giá đã hết!']);
+        }
+
+        $userOrders = Order::where('user_id', Auth::id())
+            ->where('coupon', $request->coupon_code)
+            ->count();
+
+        if ($userOrders >= $coupon->max_use) {
+            return response(['status' => 'error', 'message' => 'Bạn đã hết lượt sử dụng mã giảm giá!']);
         }
 
         if($coupon->discount_type === 'Giá tiền'){
             Session::put('coupon', [
+                'coupon_id' => $coupon->id,
                 'coupon_name' => $coupon->name,
                 'coupon_code' => $coupon->code,
                 'discount_type' => 'Giá tiền',
@@ -149,6 +164,7 @@ class CartController extends Controller
             ]);
         }elseif ($coupon->discount_type === 'Tỷ lệ phần trăm') {
             Session::put('coupon', [
+                'coupon_id' => $coupon->id,
                 'coupon_name' => $coupon->name,
                 'coupon_code' => $coupon->code,
                 'discount_type' => 'Tỷ lệ phần trăm',
@@ -165,19 +181,19 @@ class CartController extends Controller
             $coupon = Session::get('coupon');
             $subTotal = getCartTotal();
             if($coupon['discount_type'] === 'Giá tiền'){
-                $total = $subTotal - $coupon['discount'];
-                return response(['status' => 'success', 'cart_total' => $total, 'discount' => $coupon['discount']]);
-            }else if($coupon['discount_type'] === 'Tỷ lệ phần trăm'){
-                $discount = $subTotal - ($subTotal * $coupon['discount'] / 100);
+                $discount = $coupon['discount'];
                 $total = $subTotal - $discount;
-                return response(['status' => 'success', 'cart_total' => $total, 'discount' => $discount]);
+            } else if($coupon['discount_type'] === 'Tỷ lệ phần trăm'){
+                $discount = $subTotal * ($coupon['discount'] / 100);
+                $total = $subTotal - $discount;
             }
-        }else {
+            return response(['status' => 'success', 'cart_total' => $total, 'discount' => $discount]);
+        } else {
             $total = getCartTotal();
             return response(['status' => 'success', 'cart_total' => $total, 'discount' => 0]);
         }
-        
     }
+    
 
 
 }

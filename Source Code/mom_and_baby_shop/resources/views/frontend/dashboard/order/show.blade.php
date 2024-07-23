@@ -93,7 +93,6 @@
                                                                 </td>
                                                             </tr>
                                                         @endforeach
-
                                                     </table>
                                                 </div>
                                             </div>
@@ -114,11 +113,13 @@
                             <!--============================
                                 INVOICE PAGE END
                             ==============================-->
-                            <div class="col">
-                                <div class="mt-5 float-end">
-                                    <a href="{{route('user.orders.cancel', $order->id)}}" class="btn btn-warning cancel-order">Huỷ đơn đặt hàng</a>
+                            @if ($order->payment_method != "VNPAY")
+                                <div class="col">
+                                    <div class="mt-5 float-end">
+                                        <a href="{{route('user.orders.cancel', $order->id)}}" class="btn btn-warning cancel-order">Huỷ đơn đặt hàng</a>
+                                    </div>
                                 </div>
-                            </div>
+                            @endif
                         </div>
 
                     </div>

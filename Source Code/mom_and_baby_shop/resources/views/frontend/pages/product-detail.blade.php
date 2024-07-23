@@ -198,8 +198,11 @@
                                                         @foreach ($reviews as $review)
                                                             <div class="wsus__main_comment">
                                                                 <div class="wsus__comment_img">
-                                                                    <img src="{{ asset($review->user->image) }}"
-                                                                        alt="user" class="img-fluid w-100">
+                                                                    @if ($review->user && $review->user->image)
+                                                                        <img src="{{ asset($review->user->image) }}" alt="user" class="img-fluid w-100">
+                                                                    @else
+                                                                        <img src="{{asset('frontend/images/avtuser.png') }}" alt="user" class="img-fluid w-100">
+                                                                    @endif
                                                                 </div>
                                                                 <div class="wsus__comment_text reply">
                                                                     <h6>{{ $review->user->name }}

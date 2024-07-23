@@ -166,7 +166,7 @@
         $(document).ready(function(){
             $('body').on('change', '.main-category', function(e){
 
-                $('.child-category').html('<option value="">Select</option>')
+                $('.child-category').html('<option value="">Chọn</option>')
 
                 let id = $(this).val();
                 $.ajax({
@@ -176,7 +176,7 @@
                         id:id
                     },
                     success: function(data){
-                        $('.sub-category').html('<option value="">Select</option>')
+                        $('.sub-category').html('<option value="">Chọn</option>')
 
                         $.each(data, function(i, item){
                             $('.sub-category').append(`<option value="${item.id}">${item.name}</option>`)
